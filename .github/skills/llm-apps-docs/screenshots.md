@@ -1,7 +1,7 @@
 ---
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1180'
+source-wordcount: '1179'
 ht-degree: 0%
 ---
 # Procédure de capture d’écran pilotée par l’agent
@@ -68,7 +68,7 @@ Capturez les états accessibles et signalez l’état manquant.
 
 Lorsque de nouvelles ressources sont nécessaires, confirmez l’organisation cible, le site web,
 option d&#39;infrastructure, programme AEM et nom de l&#39;appareil avant de les créer. Pour
-Infrastructure gérée des applications LLM. Laissez la plateforme créer les référentiels. Pour le
+Dans une application Playground, laissez la plateforme créer les référentiels. Pour le
 Chemin d’accès à votre propre référentiel, utilisez deux référentiels vides et obtenez une approbation avant
 la validation les initialise.
 

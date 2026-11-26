@@ -1,9 +1,9 @@
 ---
 name: llm-apps-docs
 description: Créez, examinez et validez la documentation sur les applications Adobe LLM, appliquez ses normes éditoriales et capturez des captures d’écran actuelles de l’interface utilisateur grâce à l’automatisation du navigateur. Utilisez pour les articles llm-apps.en, la navigation, les captures d’écran et les lots de révision hors ligne.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1382'
+source-wordcount: '1464'
 ht-degree: 0%
 ---
 
@@ -40,8 +40,9 @@ seul le comportement que les preuves disponibles confirment.
 
 ## Règles de création
 
-- Accompagner les nouveaux utilisateurs dans la **configuration de l&#39;infrastructure**, puis **Créer des actions**. L’assistant de création d’application configure l’infrastructure uniquement ; **[!UICONTROL Créer automatiquement des actions]** et **[!UICONTROL Créer mes actions]** lancent ensuite la génération d’actions sur le site web, à partir de la page de l’application. Utilisez l’infrastructure gérée **LLM Apps** pour l’option intitulée **[!UICONTROL Laissez-nous la gérer]** dans l’interface utilisateur.
-- Décrivez de manière neutre l’infrastructure gérée par les applications LLM telle qu’Adobe la crée et la gère. Ne l’étiquetez pas comme une option d’évaluation, de configuration temporaire ou de non-production uniquement et ne faites pas de déclarations non confirmées sur l’éligibilité de la production.
+- Diriger les nouveaux utilisateurs via **Créer votre application**. La page d’accueil propose les options suivantes : **[!UICONTROL Essayer sur un terrain de jeu]** (une application de terrain de jeu : Adobe héberge les référentiels, génère des actions à partir d’un site web, les révise et les déploie automatiquement sur l’environnement d’évaluation) et **[!UICONTROL Créer une application LLM]** (un assistant en trois étapes avec les propres référentiels de l’utilisateur ajoutés à Cloud Manager). Pour les applications disposant de leurs propres référentiels, **[!UICONTROL Créer automatiquement les actions]** et **[!UICONTROL Créer mes actions]** démarrent la génération d’actions sur le site web par la suite, à partir de la page de l’application ; continuez avec **Créer des actions**.
+- Appelez l’option hébergée par Adobe **Playground** (anciennement « Infrastructure gérée des applications LLM » / **Laissez-nous la gérer**, qui n’existe plus dans l’interface utilisateur). Décrivez-le avec les propres affirmations de l’interface utilisateur : une application prête à tester dans un environnement sandbox qui ne modifie pas le site web de production, les applications ou les configurations, et qui migre une application Playground vers ses propres référentiels n’est pas encore disponible. Ne faites pas d&#39;autres affirmations sur l&#39;admissibilité à la production.
+- Les utilisateurs du terrain de jeu obtiennent eux-mêmes l’accès au référentiel sous **[!UICONTROL Paramètres]** > **[!UICONTROL Général]** > **[!UICONTROL Accès au référentiel]** (collaborateurs GitHub). Ne leur dites pas de demander l’accès au code.
 - Organisez la navigation autour des parcours utilisateur et des résultats, et non des rubriques d’implémentation.
 - Au début de chaque guide, utilisez **Dans ce guide :** suivi d&#39;une ou deux phrases en langage clair qui expliquent la tâche et l&#39;étape suivante. Préférer « Découvrez comment... » sur des promesses aux tensions futures. N&#39;utilisez pas de **Parcours :** libellés ou listes d&#39;étapes séparées par des flèches.
 - N’utilisez pas de noms de code internes (par exemple, « Agent d’intégration ») dans les documents destinés aux clients. Cette fonctionnalité n’est jamais exposée dans l’interface utilisateur du produit. Décrivez-le de manière générique (par exemple, « la plateforme ») et utilisez la copie exacte actuelle de l’interface utilisateur, telle que **[!UICONTROL Créer mes actions]** pour les contrôles.
@@ -53,7 +54,7 @@ seul le comportement que les preuves disponibles confirment.
 - Distinguer le modèle automatique généré de l’intégration prête pour la production.
 - Évitez les noms de programmes de travail internes, les champs de base de données, les tickets d’implémentation et les détails de pipelines instables.
 - Ne dupliquez pas les tableaux de champs dans les guides ; liez-les à des références.
-- Conserver le frontMATTER et les directives Experience League : `[!DNL]`, &grave;&grave;, `[!IMPORTANT]`, `[!NOTE]` et `[!TIP]`.
+- Conserver le frontMATTER et les directives Experience League : `[!DNL]`, ``, `[!IMPORTANT]`, `[!NOTE]` et `[!TIP]`.
 - Utilisez des liens internes relatifs à la racine : `/help/...`.
 - Utilisez la casse de phrase pour les titres et les en-têtes sauf si une étiquette de produit en exige autrement.
 - Utilisez un texte secondaire d’image descriptive qui explique l’écran et le statut.

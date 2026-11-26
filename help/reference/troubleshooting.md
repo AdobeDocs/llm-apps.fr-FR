@@ -1,9 +1,9 @@
 ---
 title: Dépannage des applications Adobe LLM
 description: Résolvez les problèmes courants d’infrastructure, de génération d’actions, de gestionnaire, de widget, de déploiement, d’authentification et de connexion à la plateforme LLM.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1602'
+source-wordcount: '1674'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,8 @@ Commencez par le symptôme observable. Ne partagez pas les informations d’iden
 
 | Symptôme | Quoi essayer |
 |---------|-------------|
-| La configuration de l&#39;infrastructure gérée [!DNL LLM Apps] échoue | Lisez l’erreur sous **Échec de l’installation**, puis sélectionnez **Réessayer**. Si la page ne peut pas vérifier la progression, sélectionnez **Vérifier à nouveau** ; l’installation se poursuit en arrière-plan |
+| Échec de la configuration de l’application Playground | Lisez l&#39;erreur sous **[!UICONTROL L&#39;installation n&#39;a pas terminé]**, puis sélectionnez **[!UICONTROL Réessayer]**. Si la page ne peut pas vérifier la progression, sélectionnez **[!UICONTROL Vérifier à nouveau]** ; l’installation se poursuit en arrière-plan. Si **[!UICONTROL Votre application n&#39;a pas été déployée dans l&#39;environnement intermédiaire]** s&#39;affiche, passez en revue les actions et déployez l&#39;application vous-même. Voir [Créer une application de terrain de jeu](/help/guides/create-app.md#playground-setup) |
+| **[!UICONTROL Vérifier le site Web]** ne peut pas accéder au site Web | Vérifiez que l’adresse est un site web HTTPS public qui se charge sans se connecter, puis vérifiez à nouveau. Le contrôle ouvre le site de la même manière que la génération d’actions. Voir [Créer une application de terrain de jeu](/help/guides/create-app.md#playground) |
 | Aucun programme AEM n’est disponible. | Demandez à votre administrateur l’accès au programme. Si le chargement a échoué, sélectionnez **Réessayer de charger les programmes** |
 | Les nouveaux référentiels n’apparaissent pas | Ajoutez le référentiel au programme Cloud Manager en tant que référentiel privé et attendez que son statut soit **Prêt**, puis rouvrez la liste des référentiels. Les référentiels hébergés par Adobe dans Cloud Manager ne sont pas pris en charge |
 | Aucun site Edge Delivery Services lié | Un référentiel de widgets qui ne figure pas sur GitHub doit être lié à un site EDS dans Cloud Manager avec l’option Apporter votre propre Git. Liez-le, puis sélectionnez à nouveau **Valider le référentiel**. Voir [Apporter votre propre Git](https://www.aem.live/developer/byo-git) |
@@ -27,7 +28,7 @@ Commencez par le symptôme observable. Ne partagez pas les informations d’iden
 | Échec de la configuration du site AEM ou de la validation de l’accès (référentiel de widgets GitHub) | Suivez [Configurer l’accès au site AEM](/help/guides/create-app.md#aem-site-access). Pour une nouvelle installation de synchronisation du code, terminez son assistant de page de confirmation. Pour un site existant, conservez l’installation et demandez à un administrateur du site d’accorder à votre compte Adobe l’accès `admin` par l’intermédiaire de l’administration des utilisateurs d’AEM. Vérifiez que la synchronisation du code couvre le référentiel de widgets, puis sélectionnez **Valider la configuration AEM** |
 | Un accès en écriture aux données est requis. | Demandez à un administrateur d’organisation DA d’accorder au compte Adobe utilisé dans les applications LLM l’accès en écriture à tout le contenu du site. Suivez [Accorder l’accès en écriture à DA](/help/guides/create-app.md#da-write-access), connectez-vous avec ce compte, puis sélectionnez **Valider la configuration d’AEM**. Les rôles de site AEM n’accordent pas d’autorisations DA |
 | L’accès à AEM ou à DA n’a pas pu être vérifié | Réessayez **Valider la configuration d’AEM** pour un échec de vérification temporaire. Si le message signale plutôt un refus d’accès, corrigez les autorisations AEM ou DA à l’aide des instructions ci-dessus avant de réessayer |
-| La création de l’application n’a pas généré d’actions | La création d’applications ne configure l’infrastructure que . Sur la page de l’application, sélectionnez **Créer automatiquement des actions**, saisissez **Votre site web**, puis sélectionnez **Créer mes actions**. Voir [Création d’actions](/help/guides/creating-actions.md) |
+| La création d’une application avec vos propres référentiels n’a pas généré d’actions | La création de l’application configure uniquement ses référentiels. Sur la page de l’application, sélectionnez **[!UICONTROL Créer automatiquement des actions]**, saisissez **[!UICONTROL Votre site web]**, puis sélectionnez **[!UICONTROL Créer mes actions]**. Voir [Création d’actions](/help/guides/creating-actions.md). Les applications de terrain de jeu génèrent automatiquement des actions |
 | Actions en cours de génération | L’interface utilisateur estime jusqu’à 30 minutes pour la génération. Suivez la progression sur la page Actions ou quittez la page et revenez plus tard |
 | Échec de la génération des rapports d’action | Vérifiez que le site web est public via HTTPS et que, pour vos propres référentiels, cet accès au référentiel est toujours valide. Contactez l’équipe en charge des applications LLM en indiquant le message d’erreur visible si le problème persiste |
 

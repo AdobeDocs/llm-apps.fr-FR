@@ -1,9 +1,9 @@
 ---
 title: Présentation des applications Adobe LLM
 description: Découvrez ce qu’est une application Adobe LLM, son fonctionnement et comment commencer à la créer.
-source-git-commit: 5a0959012e11cc46850cb5efd6e48e5258e54b0f
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '604'
+source-wordcount: '631'
 ht-degree: 1%
 ---
 
@@ -13,7 +13,7 @@ ht-degree: 1%
 
 [!DNL Adobe LLM Apps] permet à votre marque de proposer des actions utiles, telles que la découverte de produits, les contrôles de disponibilité ou les réservations de services, dans les assistants d’IA pris en charge, tels que [!DNL ChatGPT] et [!DNL Claude].
 
->[!VIDEO](https://video.tv.adobe.com/v/3504877/?captions=fre_fr&learn=on&enablevpops)
+>[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
 
 Vous pouvez ouvrir [!DNL LLM Apps] depuis [[!DNL AEM Experience Hub]](https://experience.adobe.com/experiencemanager/) ou accéder directement à [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
 
@@ -47,7 +47,7 @@ Fonction côté serveur qui s’exécute lorsque la plateforme LLM appelle une a
 
 ### Widget {#widgets-eds}
 
-Réponse visuelle affichée avec la réponse du LLM, telle qu’une carte, un carrousel ou un tableau. Les widgets générés sont des blocs dans un référentiel [!DNL Edge Delivery Services] (EDS). Avec l’infrastructure gérée [!DNL LLM Apps], Adobe prépare et héberge le référentiel pour vous. Vous pouvez également connecter votre propre référentiel.
+Réponse visuelle affichée avec la réponse du LLM, telle qu’une carte, un carrousel ou un tableau. Les widgets générés sont des blocs dans un référentiel [!DNL Edge Delivery Services] (EDS). Dans une application Playground, Adobe prépare et héberge le référentiel pour vous. Vous pouvez également connecter votre propre référentiel.
 
 ### Serveur MCP
 
@@ -71,10 +71,10 @@ Pour obtenir des détails techniques sur ce qu&#39;il faut créer et sur la faç
 
 ## Commencer {#choose-your-journey}
 
-La création d’une application et la création de ses actions sont des étapes distinctes :
+Créez votre application en trois étapes :
 
-1. [Configurer l’infrastructure](/help/guides/create-app.md). Utilisez l’infrastructure gérée [!DNL LLM Apps] pour une configuration rapide ou utilisez vos propres référentiels ajoutés à [!DNL Cloud Manager].
-2. [Créez vos actions](/help/guides/creating-actions.md). Demandez à la plateforme d’analyser votre site web et de générer des actions, ou créez-les vous-même.
+1. [Créez votre application](/help/guides/create-app.md). Sélectionnez **[!UICONTROL Essayer dans Playground]** pour obtenir une application prête à tester créée à partir de votre site web, ou **[!UICONTROL Créer une application LLM]** pour utiliser vos propres référentiels ajoutés à [!DNL Cloud Manager].
+2. [Créez vos actions](/help/guides/creating-actions.md). Une application Playground génère, révise et déploie automatiquement ses actions dans l’environnement d’évaluation. Pour une application disposant de vos propres référentiels, demandez à la plateforme d’analyser votre site web et de générer des actions, ou créez-les vous-même.
 3. [Déployez et testez l’application](/help/guides/deploy-your-app.md). Examinez le travail généré, déployez-le dans l’environnement d’évaluation et testez-le dans une plateforme LLM prise en charge.
 
 La génération automatique vous donne un point de départ avec un exemple de comportement. Avant de mettre l’application à la disposition des clients, [connectez vos gestionnaires à vos systèmes](/help/guides/customize-handler.md) et [personnalisez les widgets](/help/guides/widgets.md).

@@ -1,7 +1,7 @@
 ---
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '2314'
+source-wordcount: '2435'
 ht-degree: 1%
 ---
 # Manifeste de capture d’écran
@@ -15,7 +15,7 @@ Les captures brutes restent dans `docs-captures/<run-id>/`. Publication uniqueme
 PNG assainis sous `help/assets/`. Gardez les noms de fichier ci-dessous stables lorsque
 actualisation des images.
 
-## Configuration de l’infrastructure
+## Création de votre application
 
 Article : `/help/guides/create-app.md`
 
@@ -23,15 +23,24 @@ Répertoire de sortie : `help/assets/guide-infrastructure/`
 
 | Nom de fichier | État et contexte utile | Texte de remplacement suggéré |
 |---|---|---|
-| `setup-choice.png` | Commencez avec **Laissez-nous le gérer** et **Utilisez ma configuration Cloud Manager**, légende sur l’option de référentiel personnel | Création de votre application LLM - Prise en main Laissez-nous la gérer et utiliser ma configuration Cloud Manager |
-| `action-repository.png` | Programme et référentiel Cloud Manager sélectionnés, **Référentiel validé** | Configuration de l’infrastructure d’action - Programme et référentiel Cloud Manager sélectionnés |
-| `widget-source.png` | Source du widget avec **Sélectionner manuellement le référentiel de widgets** (Cloud Manager EDS marqué Bientôt) | Configuration de l’infrastructure des widgets - Source des widgets |
+| `create-options.png` | En-tête de page de bienvenue avec **Créer une application LLM** et **Essayer dans Playground** et leurs légendes ; salutations masquées ; légendes sur les deux boutons | Page d’accueil - Créer une application LLM et essayer dans le laboratoire |
+| `playground-app-details.png` | Boîte de dialogue **Détails de l&#39;application** : nom de la fixation, site web public, **Nous avons atteint votre site web.**, aucun programme sélectionné ; légende sur l&#39;URL du site web et Vérifier le site web. Ignorer après | Créez votre application LLM - Détails de l’application Playground avec une URL de site web vérifiée |
+| `playground-home.png` | Page de l’application du terrain de jeu après la configuration : chemin d’accès au lancement, Environnement de test, cartes d’action générées, Déployer. URL d’environnement de test masquée ; légendes sur Copier l’URL, Gérer les actions, Déployer | Page de l’application Playground : lien de test, actions générées et déploiement. |
+| `playground-repository-access.png` | Paramètres > Général : référentiel (noms masqués) et accès au référentiel avec la ligne d’invitation entourée ; aucune invitation envoyée | Paramètres de l’application - Accès au référentiel |
+| `action-repository.png` | Programme et référentiel Cloud Manager sélectionnés, **Référentiel validé** (en-tête de l’assistant recadré) | Configuration de l’infrastructure d’action - Programme et référentiel Cloud Manager sélectionnés |
+| `widget-source.png` | Source du widget avec **Sélectionnez manuellement le référentiel du widget** (Cloud Manager EDS marqué Bientôt ; en-tête de l’assistant recadré). | Configuration de l’infrastructure des widgets - Source des widgets |
 | `widget-repository.png` | Référentiel de widgets non GitHub validé, **site Edge Delivery Services** remarque | Configuration de l’infrastructure des widgets : référentiel de widgets validé et son site EDS lié |
-| `app-details.png` | Nom de l’application, jeu de programmes AEM du référentiel, région de données Informations sur l’application | Détails de l’application : nom, programme AEM et région de données Informations sur l’application |
 | `settings-repositories.png` | Paramètres > Référentiel avec les cartes de référentiel Cloud Manager et le site lié | Paramètres de l’application - Section Référentiel |
-| `provisioning.png` | Configuration gérée des applications LLM approuvées en cours | Configuration de l’application - Adobe prépare l’infrastructure |
 
-Dernière capture (toutes sauf `provisioning.png` et `da-write-permissions.png`) : 2026-11-13, étape
+Dernière capture de `create-options.png`, `playground-app-details.png`, `playground-home.png` et
+`playground-repository-access.png` : 2026-11-26, interface utilisateur locale (`main` à cd2e7ba) dans l’environnement d’évaluation unifié
+Shell (`experience-stage.adobe.com`), application Frescopa Playground. Pas encore vérifié en production.
+Non capturé : la page de progression de la configuration du terrain de jeu (nécessite la création d’une application) et le propre référentiel
+**Détails de l’application** étape (nécessite la validation du référentiel).
+
+Captures antérieures, avec l’ancien en-tête de l’assistant en quatre étapes supprimé de `action-repository.png` et
+`widget-source.png` le 26/11/2026 :
+2026-11-13, Phase
 (`experience-stage.adobe.com/llm-apps`), Référentiels d’actions et de widgets GitLab avec Bring Your
 Propre Git. Les valeurs de programme, de référentiel, de site et d’origine sont masquées ; les contours rouges sont des légendes.
 Non capturé : chemin d’accès du widget GitHub (installation de la synchronisation du code AEM, validation de la configuration d’AEM). Pas encore

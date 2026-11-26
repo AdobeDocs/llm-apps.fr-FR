@@ -1,9 +1,9 @@
 ---
 title: Création de votre application
 description: Créez une application Adobe LLM dans le laboratoire à partir de votre site web ou en ajoutant vos propres référentiels à Cloud Manager.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: cb0a377f77718998dbadf839cbc8337fc81f6f75
 workflow-type: tm+mt
-source-wordcount: '2462'
+source-wordcount: '2451'
 ht-degree: 1%
 ---
 
@@ -29,7 +29,6 @@ Ouvrez les [applications Adobe LLM](https://experience.adobe.com/llm-apps). La p
 | Vous fournissez | Nom de l’application, URL de votre site web, programme AEM et zone géographique des données. | Deux référentiels ont été ajoutés à [!DNL Cloud Manager], un nom d’application et une zone géographique de données. |
 | Référentiels | Adobe les crée et les héberge sur [!DNL GitHub]. Vous pouvez inviter des collaborateurs à y travailler. | Vos référentiels, sur [!DNL GitHub], [!DNL GitHub Enterprise], [!DNL GitLab], [!DNL Bitbucket] ou [!DNL Azure DevOps]. |
 | Actions | Adobe analyse votre site web, génère les actions, les révise et déploie automatiquement l’application dans l’environnement d’évaluation, généralement en 30 à 40 minutes. | Vous pouvez lancer la génération d’actions à partir de la page de l’application ou créer des actions vous-même, puis les examiner et les déployer. |
-| Étape suivante | [Testez l&#39;application](#use-the-playground) avec le lien de test. | [Créer des actions](/help/guides/creating-actions.md). |
 
 L’interface utilisateur décrit le laboratoire comme un environnement sandbox : votre site web de production, vos applications et vos configurations existantes ne sont pas modifiés. Le déplacement d’une application Playground vers vos propres référentiels n’est pas encore disponible. Voir [Déplacer vers vos propres référentiels](#move-to-your-own-repositories).
 
@@ -106,7 +105,7 @@ Sur la page d’accueil, sélectionnez **[!UICONTROL Créer une application LLM]
 
 - Accès au programme [!DNL Cloud Manager] auquel l&#39;application appartiendra.
 - Deux référentiels, l’un pour les gestionnaires d’action et l’autre pour les widgets. Les référentiels vides conviennent, y compris un référentiel contenant uniquement le fichier LISEZ-MOI et son hôte Git créés.
-- Les deux référentiels [&#x200B; ont été ajoutés à Cloud Manager](https://experienceleague.adobe.com/fr/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) en tant que référentiels privés, avec la propriété validée et le statut **Prêt**. [!DNL Cloud Manager] doit pouvoir y écrire ; un jeton d&#39;accès en lecture seule ne suffit pas.
+- Les deux référentiels [ ont été ajoutés à Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) en tant que référentiels privés, avec la propriété validée et le statut **Prêt**. [!DNL Cloud Manager] doit pouvoir y écrire ; un jeton d&#39;accès en lecture seule ne suffit pas.
 
 Seuls les référentiels que vous hébergez sont répertoriés. Les référentiels hébergés par Adobe dans [!DNL Cloud Manager] ne sont pas pris en charge.
 

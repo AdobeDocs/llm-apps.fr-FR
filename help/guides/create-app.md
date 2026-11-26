@@ -1,75 +1,103 @@
 ---
-title: Configuration de l’infrastructure
-description: Créez une application LLM Adobe à l’aide de l’infrastructure gérée des applications LLM ou de vos propres référentiels ajoutés à Cloud Manager.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+title: Création de votre application
+description: Créez une application Adobe LLM dans le laboratoire à partir de votre site web ou en ajoutant vos propres référentiels à Cloud Manager.
+source-git-commit: cb0a377f77718998dbadf839cbc8337fc81f6f75
 workflow-type: tm+mt
-source-wordcount: '1947'
+source-wordcount: '2451'
 ht-degree: 1%
 ---
 
-# Configuration de l’infrastructure {#create-first-app}
+# Création de votre application {#create-first-app}
 
 >[!IMPORTANT]
 >
 >Les applications LLM sont disponibles pour tous les clients AEM Sites Cloud Service afin qu’ils puissent développer et gérer leurs propres applications. Une fois le comptage commencé, chaque appel d’application est comptabilisé dans les demandes de contenu AEM Sites du client. Adobe annoncera le taux de contrôle et la date de début avant que le contrôle ne prenne effet.
 
-L’infrastructure est la base technique de votre application : les référentiels qui stockent son code et les services qui exécutent ses gestionnaires d’action et diffusent ses widgets aux utilisateurs.
+Une application LLM a besoin de deux référentiels, l’un pour ses gestionnaires d’actions et l’autre pour ses widgets, ainsi que des services qui les exécutent. Comme expliqué dans la [présentation](/help/overview/overview.md#key-concepts), un **gestionnaire d’action** effectue une tâche, telle que la recherche de produits, tandis qu’un **widget** présente le résultat sous la forme d’une expérience interactive dans la conversation. [!DNL Adobe I/O Runtime] exécute les gestionnaires déployés et [!DNL Edge Delivery Services] fournit les widgets.
 
-Comme expliqué dans la [présentation](/help/overview/overview.md#key-concepts), un **gestionnaire d’action** effectue une tâche, telle que la recherche de produits, tandis qu’un **widget** présente le résultat sous la forme d’une expérience interactive dans la conversation.
+**Dans ce guide :** Découvrez comment choisir entre le laboratoire et vos propres référentiels, et comment créer l’application avec chaque option. Ensuite, testez l’application Playground ou continuez à [Créer des actions](/help/guides/creating-actions.md) pour une application avec vos propres référentiels.
 
-[!DNL LLM Apps] stocke le code source du gestionnaire et du widget dans deux référentiels distincts :
+## Choisir comment créer votre application {#choose-option}
 
-- **Référentiel d&#39;actions** — contient les gestionnaires côté serveur et leurs tests.
-- **Référentiel de widgets** — contient le code et les styles pour les widgets interactifs.
+Ouvrez les [applications Adobe LLM](https://experience.adobe.com/llm-apps). La page d’accueil offre deux façons de créer une application :
 
-Par exemple, un gestionnaire de recherche de produits récupère les produits correspondants et son widget les affiche sous forme de cartes de produits. Les référentiels stockent ce code ; Adobe I/O Runtime exécute les gestionnaires déployés et Edge Delivery Services diffuse les widgets.
+![Page d&#39;accueil — Créer une application LLM et essayer dans Playground ; les contours rouges marquent les deux options](/help/assets/guide-infrastructure/create-options.png)
 
-L’assistant de configuration prépare ces référentiels et connecte les services dont votre application a besoin. Choisissez l’une des deux options suivantes :
-
-- L’infrastructure gérée **[!DNL LLM Apps]** est le moyen le plus rapide de commencer. Adobe crée et héberge les référentiels pour vos gestionnaires d’action et widgets, de sorte que vous n’avez pas besoin de configurer de référentiels vous-même.
-- **Vos propres référentiels** conservez le code de votre application dans les référentiels que vous possédez, ajoutés à [!DNL Cloud Manager]. Ils peuvent être hébergés sur [!DNL GitHub], [!DNL GitHub Enterprise], [!DNL GitLab], [!DNL Bitbucket] ou [!DNL Azure DevOps]. La plateforme initialise les référentiels vides avec les fichiers de projet requis, de sorte que vous n’avez pas besoin de préparer au préalable l’action ou le code du widget.
-
-**Dans ce guide :** Découvrez comment choisir une option d&#39;infrastructure et créer votre application à l&#39;aide de l&#39;assistant de configuration. Après la configuration, passez à [Créer des actions](/help/guides/creating-actions.md).
-
-La création de l’application ne lance **pas** la génération d’actions. Démarrez la génération de l’action séparément de la page de l’application.
-
-## Ouvrir l’assistant de création d’application
-
-Ouvrez les [applications Adobe LLM](https://experience.adobe.com/llm-apps). Sur la page d’accueil, sélectionnez **[!UICONTROL Commencer]**. Si une application est déjà ouverte, utilisez le sélecteur d’applications et sélectionnez **[!UICONTROL Créer une application]**.
-
-L&#39;assistant **[!UICONTROL Créer votre application LLM]** commence par **[!UICONTROL Commencer]**. Choisissez comment configurer l’environnement technique.
-
-![Création de votre application LLM — Prise en main : laissez-nous la gérer et utiliser ma configuration Cloud Manager ; le contour rouge indique l’option de référentiel personnel](/help/assets/guide-infrastructure/setup-choice.png)
-
-| Option d’infrastructure | Sélectionner dans l’assistant | Ce que cela signifie |
+| | **[!UICONTROL Essayer dans le terrain de jeu]** | **[!UICONTROL Créer une application LLM]** |
 |---|---|---|
-| **[!DNL LLM Apps]infrastructure gérée** | **[!UICONTROL Laissons-nous nous en occuper]** | Adobe crée et gère les référentiels et les services connectés pour votre application. Un accès au code est disponible sur demande. |
-| **Vos propres référentiels** | **[!UICONTROL Utiliser ma configuration Cloud Manager]** | Vous sélectionnez deux référentiels ajoutés à [!DNL Cloud Manager] : un pour les gestionnaires d’action et un pour les widgets. La plateforme les initialise si elles sont vides. |
+| Utilisez-le pour | Explorez l’expérience en quelques minutes avec une application prête à tester créée à partir de votre site web. | Créer une application dans les référentiels que vous détenez. |
+| Vous fournissez | Nom de l’application, URL de votre site web, programme AEM et zone géographique des données. | Deux référentiels ont été ajoutés à [!DNL Cloud Manager], un nom d’application et une zone géographique de données. |
+| Référentiels | Adobe les crée et les héberge sur [!DNL GitHub]. Vous pouvez inviter des collaborateurs à y travailler. | Vos référentiels, sur [!DNL GitHub], [!DNL GitHub Enterprise], [!DNL GitLab], [!DNL Bitbucket] ou [!DNL Azure DevOps]. |
+| Actions | Adobe analyse votre site web, génère les actions, les révise et déploie automatiquement l’application dans l’environnement d’évaluation, généralement en 30 à 40 minutes. | Vous pouvez lancer la génération d’actions à partir de la page de l’application ou créer des actions vous-même, puis les examiner et les déployer. |
 
-Les deux options prennent en charge la génération automatique d’actions ultérieurement. Aucune des deux options ne nécessite que vous écriviez des actions manuellement.
+L’interface utilisateur décrit le laboratoire comme un environnement sandbox : votre site web de production, vos applications et vos configurations existantes ne sont pas modifiés. Le déplacement d’une application Playground vers vos propres référentiels n’est pas encore disponible. Voir [Déplacer vers vos propres référentiels](#move-to-your-own-repositories).
 
-## Utiliser l’infrastructure gérée [!DNL LLM Apps] {#adobe-managed-infrastructure}
+## Créer une application Playground {#playground}
 
-Utilisez cette option pour permettre à Adobe de configurer et de gérer les référentiels et les services connectés pour votre application. Vous n’avez pas besoin de créer de référentiels ni d’installer vous-même les applications [!DNL GitHub].
+1. Sur la page d’accueil, sélectionnez **[!UICONTROL Essayer dans le terrain de jeu]**. Vous pouvez également sélectionner **[!UICONTROL Créer une application de terrain de jeu]** dans le menu en regard de **Votre application** sur la page d’une application avec vos propres référentiels.
+1. Saisissez le **[!UICONTROL nom de l&#39;application LLM]**. Utilisez un nom qui identifie la marque ou l&#39;expérience, tel que *Café Frescopa*.
+1. Saisissez l’**[!UICONTROL URL]** d’un site web public qui représente les produits, services ou tâches du client de votre marque, par exemple `https://frescopa.coffee/`. La plateforme analyse ce site web pour générer les actions de l&#39;application. Utilisez un site web que vous êtes autorisé à analyser.
+1. Sélectionnez **[!UICONTROL Vérifier le site Web]**. La plateforme ouvre le site web de la même manière qu’au cours de la génération, ce qui peut prendre jusqu’à une minute. Continuer lorsque **[!UICONTROL Nous avons atteint votre site web.]** s’affiche. Si la vérification signale que le site web n’est pas accessible, corrigez l’adresse et vérifiez à nouveau.
+1. Sous **[!UICONTROL Qui peut gérer cette application ?]**, sélectionnez un programme AEM. Les utilisateurs dotés du rôle de développeur AEM dans ce programme peuvent créer et déployer l’application. Votre programme AEM n’est pas modifié.
+1. Dans la région de données **[!UICONTROL Informations sur l’application]**, choisissez **[!UICONTROL États-Unis (US)]** ou **[!UICONTROL Europe (UE)]**.
+1. Sélectionnez **[!UICONTROL Créer Une Application]**.
 
-1. Sélectionnez **[!UICONTROL Laissons-nous gérer]**.
-2. Sélectionnez **[!UICONTROL Étape suivante]**.
-3. Complétez les [détails de l&#39;application](#app-details).
-4. Sélectionnez **[!UICONTROL Créer Une Application]**.
+![Créer votre application LLM — Détails de l&#39;application Playground avec le nom de l&#39;application, une URL de site web vérifiée, le programme AEM et la région de données ; le contour rouge marque l&#39;URL du site web et Vérifier le site web](/help/assets/guide-infrastructure/playground-app-details.png)
 
-La page de l’application affiche **[!UICONTROL Configuration de l’application]** pendant qu’Adobe prépare les référentiels et connecte le site du widget. L’interface utilisateur indique que la configuration prend généralement entre 1 et 2 minutes ; les actions, les tests et le déploiement ne sont pas disponibles tant que la configuration n’est pas prête.
+>[!IMPORTANT]
+>
+>Le programme AEM et la région de données Informations sur l’application ne peuvent pas être modifiés une fois l’application créée. La région détermine l’emplacement de stockage des données Application Insights de l’application.
 
-![Configuration de l&#39;application — Adobe prépare l&#39;infrastructure de l&#39;application](/help/assets/guide-infrastructure/provisioning.png)
+Pour quitter sans créer l’application, sélectionnez **[!UICONTROL Annuler]**, puis **[!UICONTROL Ignorer]**.
 
-Si la configuration échoue, lisez l’erreur et sélectionnez **[!UICONTROL Réessayer]**. Si la page ne peut pas vérifier la progression, l’installation se poursuit en arrière-plan ; sélectionnez **[!UICONTROL Vérifier à nouveau]** pour vous reconnecter.
+### Attendez que le terrain de jeu soit prêt {#playground-setup}
 
-Une fois la configuration terminée, continuez avec [Création d’actions](/help/guides/creating-actions.md).
+La page de l’application affiche **[!UICONTROL Nous sommes en train de configurer votre terrain de jeu]** avec l’étape actuelle, de la configuration de l’espace de travail à la création des actions, en passant par la création de l’environnement de test. La configuration prend généralement entre 30 et 40 minutes. Vous pouvez quitter la page ; la configuration se poursuit en arrière-plan.
 
-## Utiliser vos propres référentiels {#your-own-repositories}
+Lors de la configuration, la plateforme :
 
-Sélectionnez **[!UICONTROL Utiliser ma configuration Cloud Manager]**, puis **[!UICONTROL Étape suivante]**. Ce chemin d’accès comporte quatre étapes d’assistant :
+1. Crée les référentiels de l’application et connecte le site du widget.
+1. Analyse le site web et identifie les tâches client pour l’application.
+1. Génère les actions suivantes : métadonnées, gestionnaires avec tests et widgets.
+1. passe en revue les actions générées et déploie l’application dans l’environnement d’évaluation ;
 
-**Prise en main → Configuration de l&#39;infrastructure Action → Configuration de l&#39;infrastructure Widget → Détails de l&#39;application.**
+Si la configuration échoue, lisez le message sous **[!UICONTROL L&#39;installation ne s&#39;est pas terminée]** et sélectionnez **[!UICONTROL Réessayer]**. Si la page ne peut pas vérifier la progression, l’installation se poursuit en arrière-plan ; sélectionnez **[!UICONTROL Vérifier à nouveau]**. Si la page indique **[!UICONTROL Votre application n’a pas été déployée dans l’environnement intermédiaire]**, [passez en revue les actions](/help/guides/creating-actions.md#review-generated-actions) et [déployez l’application](/help/guides/deploy-your-app.md) vous-même.
+
+>[!IMPORTANT]
+>
+>Les gestionnaires générés utilisent des données d’exemple représentatives de votre site web. Playground ne connecte pas votre application aux API de production, aux inventaires en direct, aux services de paiement ou aux systèmes de réservation.
+
+### Utiliser le terrain de jeu {#use-the-playground}
+
+Une fois la configuration terminée, la page de l’application affiche **Votre chemin d’accès au lancement** et **Comment utiliser le terrain de jeu** :
+
+![Page de l’application Playground : chemin d’accès au lancement, lien de l’environnement de test, actions générées avec prévisualisations de widget et déploiement ; les contours rouges indiquent Copier l’URL, Gérer les actions et Déployer.](/help/assets/guide-infrastructure/playground-home.png)
+
+1. **Testez votre application et partagez le lien avec vos coéquipiers.** Sélectionnez **[!UICONTROL Copier l’URL]** pour copier le lien **[!UICONTROL Environnement de test]**, l’URL du serveur MCP d’évaluation de l’application. Utilisez-le pour tester l&#39;application dans [ChatGPT](/help/guides/test-in-chatgpt.md) ou [Claude](/help/guides/test-in-claude.md) et partagez-le avec votre équipe. Sélectionnez **[!UICONTROL Voir les instructions]** pour obtenir des conseils sur les tests.
+1. **Vérifiez les actions et les widgets que nous avons créés pour vous.** Chaque carte affiche une action et un aperçu de son widget. Sélectionnez **[!UICONTROL Gérer les actions]** pour ouvrir les actions, les modifier ou en ajouter de nouvelles. Voir [Vérifier les actions générées](/help/guides/creating-actions.md#review-generated-actions).
+1. **Personnalisez votre application et déployez vos modifications.** Modifiez la logique commerciale dans le référentiel de gestionnaires ou l’interface utilisateur dans le référentiel de widgets, puis sélectionnez **[!UICONTROL Déployer]**. Sélectionnez **[!UICONTROL Guide de personnalisation]** pour obtenir de l’aide. Voir [Personnalisation d’un gestionnaire généré](/help/guides/customize-handler.md) et [Personnalisation d’un widget généré](/help/guides/widgets.md).
+
+### Utiliser les référentiels de terrain de jeu {#playground-repository-access}
+
+Adobe héberge les référentiels de l’application Playground sur [!DNL GitHub]. Pour y travailler, ouvrez les **[!UICONTROL Paramètres]** de l’application, puis **[!UICONTROL Général]**. Sous **[!UICONTROL Accès au référentiel]** :
+
+1. Saisissez un **[!UICONTROL nom d’utilisateur GitHub]**. Les collaborateurs n’ont pas besoin d’appartenir à votre organisation.
+1. Sous **[!UICONTROL Accès]**, sélectionnez **[!UICONTROL Peut modifier]** ou **[!UICONTROL Peut afficher]**.
+1. Sélectionnez **[!UICONTROL Inviter]**.
+
+![Paramètres d’application : section de référentiel avec des noms de référentiel masqués et accès au référentiel avec les contrôles de nom d’utilisateur, d’accès et d’invitation GitHub décrits](/help/assets/guide-infrastructure/playground-repository-access.png)
+
+Chaque invitation donne accès aux deux référentiels. Une application peut avoir jusqu’à 10 collaborateurs. La section **[!UICONTROL Référentiel]** ci-dessus répertorie les référentiels ; ils ne peuvent pas être modifiés une fois l’application créée.
+
+### Déplacer vers vos propres référentiels {#move-to-your-own-repositories}
+
+**Votre chemin d’accès au lancement** se poursuit avec **Migration**, **Envoi aux plateformes** et **Activation**. La migration d’une application Playground vers vos propres référentiels n’est pas encore disponible. Pour passer aux référentiels que vous possédez maintenant, [créez une application avec vos propres référentiels](#your-own-repositories) ; la plateforme génère toujours ses actions à partir de votre site web. Vous pouvez également contacter l’assistance AEM pour obtenir de l’aide sur le déplacement de l’application.
+
+## Créer une application avec vos propres référentiels {#your-own-repositories}
+
+Sur la page d’accueil, sélectionnez **[!UICONTROL Créer une application LLM]**. Vous pouvez également sélectionner **[!UICONTROL Créer une application]** dans le menu en regard de **Votre application** sur la page d’une application avec vos propres référentiels. L&#39;assistant **[!UICONTROL Créer votre application LLM]** comporte trois étapes :
+
+**Configuration de l&#39;infrastructure d&#39;action → Configuration de l&#39;infrastructure de widget → Détails de l&#39;application.**
 
 [!DNL LLM Apps] atteint vos référentiels via [!DNL Cloud Manager], à l’aide de votre compte Adobe. Vous n&#39;installez pas d&#39;application [!DNL GitHub].
 
@@ -176,12 +204,10 @@ Si la validation échoue, suivez le message pour vérifier [l’accès au site A
 
 ## Saisir les détails de l’application {#app-details}
 
-Les deux options d’infrastructure se terminent par **[!UICONTROL Détails de l’application]**.
-
-![Détails de l’application : nom de l’application LLM saisi, programme AEM défini à partir du référentiel Cloud Manager et région de données Informations sur l’application](/help/assets/guide-infrastructure/app-details.png)
+La dernière étape de l’assistant est **[!UICONTROL Détails de l’application]**.
 
 1. Saisissez le **[!UICONTROL nom de l&#39;application LLM]**. Utilisez un nom qui identifie la marque ou l&#39;expérience, tel que *Café Frescopa*.
-2. Sélectionnez le **[!UICONTROL programme AEM]** auquel l’application appartient. Si vous n’avez accès qu’à un seul programme, l’assistant le sélectionne automatiquement. Avec vos propres référentiels, le programme est le programme du référentiel d’actions et ne peut pas être modifié ici.
+2. Sous **[!UICONTROL Qui peut gérer cette application ?]**, l’assistant affiche le programme de votre référentiel d’actions. Il ne peut pas être modifié ici.
 3. Dans la région de données **[!UICONTROL Informations sur l’application]**, choisissez **[!UICONTROL États-Unis (US)]** ou **[!UICONTROL Europe (UE)]**.
 4. Sélectionnez **[!UICONTROL Créer Une Application]**.
 
@@ -191,7 +217,7 @@ Les deux options d’infrastructure se terminent par **[!UICONTROL Détails de l
 
 Si aucun programme AEM n’est disponible, demandez l’accès à votre administrateur. Si le chargement des programmes échoue, sélectionnez **[!UICONTROL Réessayer de charger les programmes]**.
 
-L’assistant ouvre la page de l’application après sa création. Avec l’infrastructure gérée [!DNL LLM Apps], attendez la fin de la configuration de l’infrastructure avant de continuer.
+L’assistant ouvre la page de l’application après sa création. La création de l’application ne lance **pas** la génération d’actions ; démarrez-la à partir de la page de l’application.
 
 Pour vérifier les référentiels ultérieurement, ouvrez les **[!UICONTROL Paramètres]** de l’application. La section **[!UICONTROL Référentiel]** affiche le programme et le nom de chaque référentiel et, pour un référentiel de widget qui utilise Apporter votre propre Git, son site EDS et son origine. Les référentiels ne peuvent pas être modifiés une fois l’application créée.
 
@@ -199,8 +225,9 @@ Pour vérifier les référentiels ultérieurement, ouvrez les **[!UICONTROL Para
 
 Les applications créées précédemment avec l’application Adobe LLM Apps [!DNL GitHub] continuent à fonctionner avec leurs référentiels existants.
 
-## Ensuite : créez les actions
+## Étapes suivantes
 
-Votre application dispose désormais de son infrastructure, mais aucune action générée pour le moment. Continuez avec [Création d’actions](/help/guides/creating-actions.md) pour analyser un site web ou choisissez la création manuelle d’actions.
+- **Application Playground :** [testez-la](#use-the-playground) avec le lien de test, puis [personnalisez les gestionnaires](/help/guides/customize-handler.md) et [widgets](/help/guides/widgets.md).
+- **Application avec vos propres référentiels :** continuez avec [Création d’actions](/help/guides/creating-actions.md) pour analyser un site web ou créer des actions vous-même.
 
 Pour connaître la relation entre les métadonnées d&#39;action, les gestionnaires, les widgets et le serveur MCP déployé, consultez [Comment une application est connectée ensemble](/help/guides/app-architecture.md).

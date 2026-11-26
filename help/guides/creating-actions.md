@@ -1,9 +1,9 @@
 ---
 title: Création d’actions
 description: Générez des actions de l’application LLM Adobe à partir d’un site web public, suivez la progression de la génération, passez en revue le travail généré ou choisissez une création d’action manuelle.
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1047'
+source-wordcount: '1074'
 ht-degree: 0%
 ---
 
@@ -15,13 +15,16 @@ ht-degree: 0%
 
 Les actions sont les fonctionnalités que votre application offre dans une conversation LLM, telles que la recherche de produits, la vérification de la disponibilité ou la réservation d&#39;un service. Chaque gestionnaire d’action effectue la tâche, et un widget facultatif présente le résultat.
 
-Après la [configuration de l’infrastructure](/help/guides/create-app.md), choisissez comment créer des actions à partir de la page de l’application. La génération automatique est disponible avec l&#39;infrastructure gérée [!DNL LLM Apps] et vos propres référentiels.
+La façon dont vous obtenez des actions dépend de la façon dont vous [avez créé l&#39;application](/help/guides/create-app.md) :
 
-**Dans ce guide :** Découvrez comment générer des actions à partir de votre site web ou les créer vous-même. Pour la génération automatique, lancez le processus et passez en revue les résultats avant de déployer et de tester l’application.
+- **Application Playground :** la plateforme génère les actions du site web que vous avez entré, les révise et déploie automatiquement l’application sur Stage. Passez à [Vérifiez les actions générées](#review-generated-actions) pour les vérifier ou les modifier.
+- **Application avec vos propres référentiels :** choisissez comment créer des actions à partir de la page de l’application, comme décrit ci-dessous.
+
+**Dans ce guide :** Découvrez comment générer des actions à partir de votre site web ou les créer vous-même, et comment passer en revue les actions générées avant de déployer et de tester l’application.
 
 ## Choisir comment créer des actions
 
-Ouvrez votre application. Si Adobe prépare toujours son infrastructure, attendez la fin de la configuration.
+Ce choix s’applique aux applications disposant de vos propres référentiels. Ouvrez la page de l’application.
 
 Dans la section **[!UICONTROL Actions]**, **[!UICONTROL Comment souhaitez-vous que les actions soient créées ?]** offre deux choix :
 
@@ -30,7 +33,7 @@ Dans la section **[!UICONTROL Actions]**, **[!UICONTROL Comment souhaitez-vous q
 | **[!UICONTROL Créer automatiquement des actions]** | Vous souhaitez que la plateforme analyse votre site web et génère les actions suggérées, le code de gestionnaire, les tests et les widgets. Il s’agit du point de départ recommandé. |
 | **[!UICONTROL Je créerai des actions moi-même]** | Vous devez définir chaque action et fournir vous-même sa mise en œuvre. |
 
-Choisir l’infrastructure dans l’assistant de création d’application ne sélectionne aucune de ces options pour vous.
+Lors de la création de l’application, aucune de ces options n’est sélectionnée.
 
 ## Générer des actions à partir d’un site web {#generate-from-website}
 
@@ -77,7 +80,7 @@ Examinez chaque action suggérée avant le déploiement. Vérifiez qu’elle rep
 1. Sur la page **[!UICONTROL Actions]**, sélectionnez **[!UICONTROL Vérifier]** pour une action prête.
 2. Consultez la description de l’action, les paramètres d’entrée, les annotations, la visibilité et le gestionnaire généré.
 3. Vérifiez la configuration du widget et l’aperçu, si l’action comporte un widget.
-4. Inspectez le code et les tests générés. Avec l’infrastructure gérée [!DNL LLM Apps], la plateforme ouvre des demandes d’extraction ; avec vos propres référentiels, elle envoie une branche vers chaque référentiel. Vérifiez ce qu’est un exemple de comportement et ce qui doit être remplacé par des intégrations réelles.
+4. Inspectez le code et les tests générés. Dans une application Playground, la plateforme ouvre les requêtes de tirage ; avec vos propres référentiels, elle pousse une branche vers chaque référentiel. Vérifiez ce qu’est un exemple de comportement et ce qui doit être remplacé par des intégrations réelles.
 5. Lorsque l’action est prête, sélectionnez **[!UICONTROL Marquer comme révisé]**.
 6. Revenez à la liste d’actions et répétez l’opération pour les actions restantes.
 
@@ -85,7 +88,7 @@ L’éditeur d’actions enregistrées sépare **[!UICONTROL Détails de l’act
 
 ![Révision d&#39;action générée — Branche envoyée explique comment la branche est fusionnée, avec les onglets d&#39;éditeur et Marquer comme révisée](/help/assets/guide-creating-actions/generated-action-review.png)
 
-Sélectionner **[!UICONTROL Marquer comme révisé]** fusionne les modifications générées s’il ne reste aucun bloqueur de fusion : extrayez les requêtes avec l’infrastructure gérée [!DNL LLM Apps], les branches avec vos propres référentiels. Si une demande d’extraction ouverte bloque la révision, résolvez le bloqueur et réessayez. N’approuvez pas une implémentation présentant des échecs de génération de code ou de fusion non résolus.
+Sélectionner **[!UICONTROL Marquer comme révisé]** fusionne les modifications générées s’il ne reste aucun bloqueur de fusion : extrayez des requêtes dans une application Playground, des branches avec vos propres référentiels. Si une demande d’extraction ouverte bloque la révision, résolvez le bloqueur et réessayez. N’approuvez pas une implémentation présentant des échecs de génération de code ou de fusion non résolus.
 
 Avec vos propres référentiels, votre équipe peut également fusionner la branche avec son propre processus, tel qu’une demande d’extraction ou de fusion, avant de sélectionner **[!UICONTROL Marquer comme révisé]**. Si la plateforme ne peut pas fusionner la branche elle-même, par exemple parce que la branche cible est protégée ou que la branche est en conflit, la révision affiche la branche à fusionner dans quelle base. Fusionnez-le, puis sélectionnez à nouveau **[!UICONTROL Marquer comme révisé]**.
 

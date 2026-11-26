@@ -1,9 +1,9 @@
 ---
 title: Personnaliser un widget EDS généré
 description: Découvrez et personnalisez le widget Edge Delivery Services créé automatiquement par les applications Adobe LLM.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1163'
+source-wordcount: '1165'
 ht-degree: 0%
 ---
 
@@ -25,7 +25,7 @@ Commencez par tester le widget généré. Personnalisez ensuite son contrat de d
 
 ## Recherche du widget généré
 
-Ouvrez le référentiel EDS connecté lors de la [configuration de l’infrastructure](/help/guides/create-app.md). Si vous utilisez l&#39;infrastructure gérée [!DNL LLM Apps], demandez l&#39;accès au code avant de continuer. Chaque widget généré est un bloc EDS :
+Ouvrez le référentiel EDS connecté lorsque vous [avez créé l’application](/help/guides/create-app.md). Pour une application Playground, [invitez-vous d&#39;abord comme collaborateur](/help/guides/create-app.md#playground-repository-access). Chaque widget généré est un bloc EDS :
 
 ```text
 blocks/

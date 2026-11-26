@@ -1,9 +1,9 @@
 ---
 title: Tester votre application LLM en tant que connecteur Claude
 description: Créez un connecteur Claude à partir de l’URL de votre serveur MCP Applications LLM Adobe et testez-le dans une conversation.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '690'
+source-wordcount: '754'
 ht-degree: 0%
 ---
 
@@ -21,7 +21,9 @@ Pour une application avec des actions publiques et protégées, [!DNL Claude] pr
 
 ## Planifier les exigences
 
-Les connecteurs personnalisés utilisant MCP à distance sont disponibles pour les plans Free, Pro, Max, Team et Enterprise. Les comptes gratuits prennent en charge un connecteur personnalisé. Dans Équipe et Entreprise, un propriétaire autorisé ajoute le connecteur pour l’organisation avant que les membres ne s’y connectent. Les rôles personnalisés d’entreprise peuvent également accorder cette autorisation.
+Les connecteurs personnalisés utilisant MCP à distance sont disponibles pour les plans Free, Pro, Max, Ultra, Team et Enterprise. Les comptes gratuits prennent en charge un connecteur personnalisé. Dans Équipe et Entreprise, un propriétaire autorisé ajoute le connecteur pour l’organisation avant que les membres ne s’y connectent. Les rôles personnalisés d’entreprise peuvent également accorder cette autorisation.
+
+**Les points d&#39;entrée globaux** nécessitent **Pro, Max, Ultra, Team ou Enterprise** avec la [nouvelle expérience Claude](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude) ; non disponible sur Free.
 
 Consultez les instructions actuelles de [Claude relatives au connecteur personnalisé](https://claude.com/docs/connectors/custom/add-unlisted) pour les contrôles de plan et d&#39;organisation. Le point d&#39;entrée MCP distant doit être accessible à partir de l&#39;infrastructure de Claude, et pas seulement à partir de votre navigateur local.
 
@@ -71,6 +73,8 @@ Vérifiez que :
 - Les contrôles de widget fonctionnent comme prévu.
 
 Pour une authentification mixte, appelez d’abord une action publique sans vous connecter. Ensuite, appelez une action protégée, remplissez l’invite de connexion et confirmez que la même requête réussit. Testez également les autorisations manquantes et les entrées non valides.
+
+Si vous avez configuré un point d’entrée **global** dans les **[!UICONTROL extensions ChatGPT]**, testez également l’ouverture directe à partir des **[!UICONTROL artefacts]** après la connexion de l’application. Claude reconnaît les mêmes `openai/` métadonnées pour les points d’entrée globaux uniquement. Voir [configuration et test de point d&#39;entrée](/help/guides/chatgpt-extensions.md#test-global-thread).
 
 Après avoir modifié l’application, redéployez et répétez les tests concernés. Si vous devez modifier les paramètres d&#39;authentification enregistrés d&#39;un connecteur, [!DNL Claude] peut exiger que vous supprimiez et ajoutiez à nouveau le connecteur.
 

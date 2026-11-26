@@ -1,9 +1,9 @@
 ---
 title: Authentifier les utilisateurs finaux avec votre propre fournisseur d’identité
 description: Activez l’authentification des utilisateurs finaux pour votre application Adobe LLM afin qu’une plateforme LLM prise en charge connecte l’utilisateur à votre fournisseur d’identité avant d’appeler des actions protégées.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '2150'
+source-wordcount: '2151'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,7 @@ Activez l’authentification lorsqu’une action doit savoir quel utilisateur fi
 
 **Dans ce guide :** Découvrez comment connecter votre fournisseur d&#39;identité et choisir les actions qui nécessitent une connexion. Utilisez l’identité vérifiée dans vos gestionnaires, déployez l’application et testez la connexion et les actions protégées.
 
-La configuration de l&#39;authentification est une tâche avancée. Terminez la [configuration de l’infrastructure](/help/guides/create-app.md), [Créez des actions](/help/guides/creating-actions.md) et [Déployez d’abord votre application](/help/guides/deploy-your-app.md).
+La configuration de l&#39;authentification est une tâche avancée. Terminez [Créer votre application](/help/guides/create-app.md), [Créer des actions](/help/guides/creating-actions.md) et [Déployer votre application](/help/guides/deploy-your-app.md) en premier.
 
 ## Fonctionnement
 

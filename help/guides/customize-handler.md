@@ -1,9 +1,9 @@
 ---
 title: Personnaliser un gestionnaire d’actions généré
 description: Comprenez le contrat du gestionnaire d’applications Adobe LLM, remplacez les données d’exemple générées et assurez-vous que la sortie du gestionnaire est alignée sur son widget.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '895'
+source-wordcount: '897'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,7 @@ La plateforme crée un gestionnaire fonctionnel pour chaque action générée. L
 
 ## Rechercher le gestionnaire généré
 
-Ouvrez le référentiel du gestionnaire connecté lors de la [configuration de l’infrastructure](/help/guides/create-app.md). Si vous utilisez l&#39;infrastructure gérée [!DNL LLM Apps], demandez l&#39;accès au code avant de continuer.
+Ouvrez le référentiel de gestionnaire connecté lorsque vous [avez créé l&#39;application](/help/guides/create-app.md). Pour une application Playground, [invitez-vous d&#39;abord comme collaborateur](/help/guides/create-app.md#playground-repository-access).
 
 ```text
 actions/

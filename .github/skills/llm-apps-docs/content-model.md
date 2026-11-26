@@ -1,7 +1,7 @@
 ---
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '717'
+source-wordcount: '805'
 ht-degree: 0%
 ---
 # Modèle de contenu et terminologie
@@ -61,9 +61,10 @@ Commence par un symptôme observable.
 
 - **Applications Adobe LLM** — Nom complet du produit en première mention.
 - **Application LLM** : une application gérée par le produit.
-- **Infrastructure gérée des applications LLM** : infrastructure créée et gérée par Adobe ; sélectionnez **Laissons-la gérer** dans l’assistant de création d’application. Ne décrivez pas cette option comme étant à l’essai uniquement ou ne faites pas d’affirmations non confirmées sur l’éligibilité de la production.
-- **Je vais le configurer moi-même** — option d’assistant pour connecter vos propres référentiels, pas besoin d’écrire des actions manuellement. Le chemin d’accès par défaut commence par deux référentiels vides initialisés par la plateforme. Les projets existants compatibles sont facultatifs.
-- **Créer automatiquement des actions** — choix recommandé de création d’action sur la page de l’application après la configuration de l’infrastructure.
+- **Aire de jeu** — l’option hébergée par Adobe : **Essayez l’aire de jeu** sur la page d’accueil ou **Créez une application d’aire de jeu** dans le menu de l’application. Adobe crée et héberge les référentiels GitHub, génère des actions à partir du site web, les révise et les déploie dans l’environnement d’évaluation. Anciennement « Infrastructure gérée par les applications LLM » (**Laissez-nous la gérer**) ; n’utilisez pas les anciens termes. Utilisez la propre description de l’interface utilisateur (environnement sandbox ; migration non encore disponible) et ne faites aucune autre revendication d’éligibilité de production.
+- **Créer une application LLM** — Entrée de page de bienvenue pour une application avec vos propres référentiels ajoutés à Cloud Manager (assistant : Configuration de l’infrastructure d’action → Configuration de l’infrastructure de widget → Détails de l’application). Il n’est pas nécessaire d’écrire les actions manuellement ; le chemin d’accès par défaut commence par deux référentiels vides que la plateforme initialise et les projets existants compatibles sont facultatifs.
+- **Accès au référentiel** — Paramètres > Section générale dans laquelle les applications Playground invitent des collaborateurs GitHub (peut modifier/peut afficher, jusqu’à 10).
+- **Créer automatiquement des actions** : choix recommandé de création d’actions sur la page d’application d’une application avec vos propres référentiels.
 - **Créer mes actions** — Bouton qui lance la génération d&#39;actions sur le site web.
 - **Action** : fonctionnalité exposée à la plateforme LLM.
 - **Métadonnées d’action** - nom, description, schéma, annotations, visibilité et configuration de widget stockée par les applications LLM.
@@ -85,8 +86,8 @@ Le produit est indépendant de la plateforme : son serveur MCP fonctionne avec n
 ## Séquence de lecteur recommandée
 
 1. Vue d’ensemble.
-2. Créez une application à l’aide de l’infrastructure gérée des applications LLM ou de vos propres référentiels.
-3. Démarrez la génération d’actions sur le site web à partir de la page d’application et passez en revue les actions générées.
+2. Créez une application : une application Playground (actions générées et déployées automatiquement dans l’environnement intermédiaire) ou une application avec vos propres référentiels.
+3. Pour une application disposant de vos propres référentiels, lancez la génération d’actions sur le site web à partir de la page de l’application. Examinez les actions générées.
 4. Déployer dans l’environnement d’évaluation et tester dans une plateforme LLM prise en charge.
 5. Personnalisez les gestionnaires et widgets générés.
 6. Déployez l’application personnalisée en production.

@@ -1,9 +1,9 @@
 ---
 title: Champs d’action et de widget
 description: Définitions de champ pour les métadonnées d’action, les paramètres, les widgets, les CSP et les autorisations dans les applications Adobe LLM.
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '1173'
+source-wordcount: '1197'
 ht-degree: 3%
 ---
 
@@ -125,7 +125,7 @@ La politique de sécurité du contenu contrôle les domaines externes avec lesqu
 
 ## Champs d’extension ChatGPT {#chatgpt-extension-fields}
 
-Ces paramètres facultatifs sont uniquement disponibles pour le ChatGPT ; ils ne configurent pas Claude ni d&#39;autres plateformes LLM. La disponibilité varie en fonction du client ChatGPT. Pour connaître les exigences et les étapes, voir [Configurer les extensions de ChatGPT](/help/guides/chatgpt-extensions.md).
+Ces paramètres facultatifs utilisent les métadonnées d’extension OpenAI. Les points d’entrée globaux fonctionnent également dans [!DNL Claude] avec les mêmes métadonnées et la même configuration `openai/`. Cette compatibilité ne s’étend pas aux autres paramètres de cette section. La disponibilité varie selon l’hôte et le client. Pour connaître les exigences et les étapes, voir [Configurer les extensions de ChatGPT](/help/guides/chatgpt-extensions.md).
 
 ### Points d’entrée et icônes d’action
 
@@ -133,7 +133,7 @@ Les points d’entrée nécessitent un widget. Sélectionnez une combinaison de 
 
 | Champ | Description |
 |---|---|
-| **Où les utilisateurs peuvent ouvrir cette application** | Cases à cocher pour Global (plein écran depuis la navigation), Thread (un onglet de contenu côté conversation) et Fichier (une visionneuse personnalisée pour les extensions de fichier correspondantes). Plusieurs types peuvent être sélectionnés |
+| **Où les utilisateurs peuvent ouvrir cette application** | Cases à cocher pour Global (ouverture directe à partir de la navigation ChatGPT ou des artefacts Claude), Thread (un onglet de contenu côté conversation ChatGPT) et Fichier (une visionneuse personnalisée pour les extensions de fichier correspondantes dans ChatGPT). Plusieurs types peuvent être sélectionnés |
 | **Icône URL** | Icône d’action facultative partagée par ses points d’entrée. Accepte une URL HTTP(S) ou un URI de données ; préfère une URL d’image HTTPS publique. La modification ou l’effacement de l’URL remplace les variantes d’icône enregistrées |
 | **Extensions de fichier** | Au moins une extension, telle que `.csv`, pour un point d’entrée de fichier. L’éditeur ajoute un point de début lorsqu’il est omis |
 

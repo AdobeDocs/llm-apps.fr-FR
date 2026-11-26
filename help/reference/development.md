@@ -1,9 +1,9 @@
 ---
 title: Développement et test des gestionnaires locaux
 description: Structure de projet de gestionnaire, commandes de serveur local, tests MCP et tests unitaires pour les applications Adobe LLM.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '677'
+source-wordcount: '680'
 ht-degree: 0%
 ---
 
@@ -21,7 +21,7 @@ Utilisez cette référence lors du développement local de gestionnaires. Pour l
 - npm.
 - Un clone local du référentiel du gestionnaire lié.
 
-Pour l’infrastructure gérée [!DNL LLM Apps], demandez l’accès au référentiel avant de suivre cette référence. L’exécution du gestionnaire local ne nécessite pas d’informations d’identification Adobe, mais les services en amont protégés nécessitent toujours leur propre accès autorisé.
+Pour une application Playground, [invitez-vous comme collaborateur](/help/guides/create-app.md#playground-repository-access) avant de suivre cette référence. L’exécution du gestionnaire local ne nécessite pas d’informations d’identification Adobe, mais les services en amont protégés nécessitent toujours leur propre accès autorisé.
 
 ## Structure du projet
 

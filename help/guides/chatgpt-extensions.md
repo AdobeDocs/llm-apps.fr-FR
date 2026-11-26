@@ -1,9 +1,9 @@
 ---
 title: Configurer les extensions de ChatGPT
-description: Configurez les points d’entrée de conversation GPT uniquement, les icônes d’action, les préférences d’affichage et les mentions du compositeur, avec les exigences et la résolution des problèmes.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+description: Configurez les extensions ChatGPT, y compris les points d'entrée globaux également pris en charge dans Claude, avec les exigences et le dépannage.
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '1724'
+source-wordcount: '1891'
 ht-degree: 0%
 ---
 
@@ -13,7 +13,7 @@ ht-degree: 0%
 >
 >Les applications LLM sont disponibles pour tous les clients AEM Sites Cloud Service afin qu’ils puissent développer et gérer leurs propres applications. Une fois le comptage commencé, chaque appel d’application est comptabilisé dans les demandes de contenu AEM Sites du client. Adobe annoncera le taux de contrôle et la date de début avant que le contrôle ne prenne effet.
 
-**Il s’agit d’extensions ChatGPT uniquement.** Ils ne configurent pas de fonctionnalités dans [!DNL Claude] ou d&#39;autres plateformes LLM. Votre application peut toujours fonctionner sur ces plateformes par le biais de ses actions et widgets standard.
+Ces paramètres utilisent les métadonnées d’extension OpenAI et sont configurés dans les **[!UICONTROL Extensions ChatGPT]**. **Les points d’entrée globaux fonctionnent également dans[!DNL Claude]** en utilisant les mêmes métadonnées `openai/` ; aucune configuration distincte n’est nécessaire. Cette compatibilité s’applique uniquement aux points d’entrée globaux, et non aux points d’entrée de thread ou de fichier, aux préférences d’affichage, aux mentions du compositeur ou aux fonctionnalités de widget ChatGPT supplémentaires dans ce guide.
 
 Utilisez les **[!UICONTROL extensions ChatGPT]** pour permettre aux utilisateurs d&#39;ouvrir directement votre application, de la conserver à côté d&#39;une conversation, d&#39;afficher les fichiers pris en charge ou de rechercher des éléments lors de la composition d&#39;un message.
 
@@ -28,11 +28,7 @@ Vous avez besoin des éléments suivants :
 - Une application LLM existante, l’autorisation de modifier ses actions et une action de travail pour la tâche.
 - Widget publié pour l’ouverture directe ou l’affichage de fichiers. Les actions de texte uniquement peuvent fournir une recherche de mention, mais pas de points d’entrée.
 - `@adobe/llm-apps-runtime` 1.3.0 et, pour les fonctionnalités de widget, `@adobe/llmapps-sdk` 0.2.1, ou des versions ultérieures prises en charge. Demandez au responsable de l’application de confirmer les deux versions et de mettre à jour les scripts de widget diffusés si nécessaire.
-- Une application connectée et un client qui prend en charge l’extension sélectionnée.
-
->[!IMPORTANT]
->
->La disponibilité varie selon le client. Les points d&#39;entrée de fichier sont **pour bureau uniquement** ; les mentions du compositeur nécessitent **le bureau ou le navigateur de travail**. La colonne de prise en charge web d’OpenAI exclut le [!DNL ChatGPT] classique. Vérifiez la [prise en charge de la plateforme](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support) avant de procéder au test.
+- Une application connectée et un client compatible Pour [!DNL ChatGPT], vérifiez la [prise en charge de la plateforme](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support).
 
 >[!IMPORTANT]
 >
@@ -46,7 +42,7 @@ Vous avez besoin des éléments suivants :
 
 L’onglet est également disponible lors de la création de l’action. Ce guide utilise une action existante et révisée.
 
-Sélectionnez **[!UICONTROL Enregistrer les modifications]** après modification. Pour publier la configuration, suivez [Déployer votre application](/help/guides/deploy-your-app.md) et [actualiser la connexion ChatGPT](/help/guides/test-in-chatgpt.md#refresh-after-app-changes).
+Sélectionnez **[!UICONTROL Enregistrer les modifications]** après modification. Pour publier la configuration, suivez [Déployer votre application](/help/guides/deploy-your-app.md), puis [actualiser la connexion ChatGPT](/help/guides/test-in-chatgpt.md#refresh-after-app-changes) ou suivre les [instructions de test du connecteur Claude](/help/guides/test-in-claude.md).
 
 ## Choisir l’emplacement d’ouverture de votre application {#configure-entrypoints}
 
@@ -61,7 +57,7 @@ Un **point d’entrée** est un endroit où les utilisateurs ouvrent votre appli
 
    | Type&nbsp; | Résultat |
    |---|---|
-   | **[!UICONTROL Global]** | Ouvrir le catalogue en mode plein écran à partir de la navigation |
+   | **[!UICONTROL Global]** | Ouvrez le catalogue directement depuis la navigation ChatGPT ou Claude Artifacts |
    | **[!UICONTROL Thread]** | Ouvrez le catalogue sous la forme d’un onglet en regard d’une conversation |
    | **[!UICONTROL Fichier]** | Ouvrez les fichiers correspondants dans votre visionneuse personnalisée |
 
@@ -72,13 +68,13 @@ Par exemple, sélectionnez à la fois Global et Thread pour ouvrir le même widg
 
 ![Extensions ChatGPT - Global et Thread sélectionnés pour l&#39;action Accueil, avec le fichier non coché et une URL d&#39;icône facultative partagée](/help/assets/guide-chatgpt-extensions/global-thread-entrypoints.png)
 
-**Résultat attendu :** ouvrez le catalogue à partir de la navigation pour Global ou sous la forme d’un onglet côté conversation pour Thread.
+**Résultat attendu :** ouvrez le catalogue directement pour Global dans [!DNL ChatGPT] ou [!DNL Claude], ou sous la forme d’un onglet côté conversation pour Thread dans [!DNL ChatGPT].
 
 ### Ouvrir à partir de la navigation ou d’une conversation {#test-global-thread}
 
 Les captures d’écran fournies par l’utilisateur ci-dessous illustrent le tableau de bord **Accueil** plutôt que l’exemple de catalogue. La navigation et l’emplacement des menus peuvent varier en fonction du client.
 
-Pour **Global**, ouvrez le menu de navigation et sélectionnez le point d’entrée de votre application. Dans cet exemple, le point d’entrée est **Accueil**.
+Dans **[!DNL ChatGPT]**, pour **Global**, ouvrez le menu de navigation et sélectionnez le point d’entrée de votre application. Dans cet exemple, le point d’entrée est **Accueil**.
 
 ![Fenêtre complète de conversation GPT avec le menu de navigation ouvert et Accueil mis en surbrillance comme point d’entrée global](/help/assets/guide-chatgpt-extensions/global-entrypoint-menu.png)
 
@@ -90,7 +86,27 @@ Pour le **thread**, ouvrez le menu de conversation, sélectionnez **[!UICONTROL 
 
 ![Fenêtre complète de conversation GPT avec la barre latérale, la conversation floue et le tableau de bord d&#39;accueil ouvert à côté](/help/assets/guide-chatgpt-extensions/thread-entrypoint-open.png)
 
+>[!IMPORTANT]
+>
+>[!DNL Claude] prend également en charge **points d’entrée globaux** à l’aide des mêmes `openai/` métadonnées. Aucune configuration distincte n’est nécessaire.
+
+Nécessite **Claude Pro, Max, Ultra, Team ou Enterprise** avec la [nouvelle expérience Claude](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude); non disponible sur Free.
+
+Pour ouvrir un point d’entrée global dans **[!DNL Claude]** :
+
+1. [Connectez votre application à Claude](/help/guides/test-in-claude.md#add-the-custom-connector).
+1. Sélectionnez **[!UICONTROL Artefacts]** dans la barre latérale. Sous **[!UICONTROL Créer quelque chose de nouveau]**, sélectionnez le point d’entrée de votre application. Faites défiler la ligne si nécessaire.
+1. Vous pouvez également sélectionner **+** à côté de **[!UICONTROL Artefacts]** dans la barre latérale et choisir le point d’entrée dans le menu. Dans cet exemple, sélectionnez **Accueil** sous l’application connectée **tester les applications llm**.
+
+![Menu Artefacts Claude affichant le point d&#39;entrée global d&#39;accueil pour le connecteur d&#39;applications llm de test connecté](/help/assets/guide-chatgpt-extensions/claude-global-entrypoint-menu.png)
+
+**Résultat attendu :** Le widget Accueil s’ouvre directement dans [!DNL Claude] sans invite ni paramètres d’entrée.
+
+![Claude affichant le tableau de bord Accueil ouvert à partir d&#39;un point d&#39;entrée global, avec Claude hôte et mode d&#39;affichage plein écran](/help/assets/guide-chatgpt-extensions/claude-global-entrypoint-open.png)
+
 ### Ouvrez un fichier pris en charge dans votre application {#file-entrypoint}
+
+Les points d&#39;entrée de fichier nécessitent un bureau [!DNL ChatGPT].
 
 Pour une visionneuse de catalogue CSV préparée :
 
@@ -121,6 +137,8 @@ Vérifiez que le widget reste utilisable dans chaque mode que vous annoncez.
 ## Laisser les personnes trouver des ressources dans le compositeur {#composer-mentions}
 
 Les mentions du compositeur permettent aux utilisateurs de rechercher et de sélectionner des éléments de catalogue lors de l’écriture d’un message. Utilisez une action qui renvoie déjà des résultats de recherche sélectionnables.
+
+Utilisez le bureau [!DNL ChatGPT] ou le navigateur de travail, et non le Web [!DNL ChatGPT] classique.
 
 1. Ouvrez l’action de recherche et sélectionnez **[!UICONTROL Détails de l’action]**.
 1. Confirmez une entrée de **chaîne** nommée `query` qui accepte du texte vide, sans autres entrées requises.
@@ -166,7 +184,7 @@ La suppression d’un point d’entrée ne supprime pas les fichiers d’action 
 
 | Ce que vous voyez | Que faire |
 |---|---|
-| Fonctionnalité ou commandes manquantes | Vérifiez la prise en charge du client [1. &#x200B;](#before-you-begin)Pour les points d’entrée, vérifiez qu’un widget est configuré. Ces extensions ne s&#39;appliquent pas à Claude ou aux autres hôtes |
+| Fonctionnalité ou commandes manquantes | Vérifiez la prise en charge du client [1. &#x200B;](#before-you-begin)Pour les points d’entrée, vérifiez qu’un widget est configuré. La compatibilité Claude s’applique uniquement aux points d’entrée globaux ; connectez l’application et recherchez des artefacts |
 | Enregistrement des rapports avec une entrée requise incompatible | Approvisionnement global/de thread sans entrées, le fichier fournit `file` et mentionne l’approvisionnement `query`. Demandez au responsable de résoudre l’incohérence ; ne supprimez pas une entrée dont l’action a besoin |
 | Échec de la configuration ou de l’affichage des fichiers | Ajoutez une extension prise en charge, confirmez l’entrée Objet `file` et utilisez un client de bureau compatible. Le widget doit implémenter ce format de fichier |
 | Échec de l’enregistrement du fichier | Confirmez la prise en charge de la modification et l’autorisation d’écriture. Réconcilier les conflits au lieu de remplacer le contenu plus récent ; réduire le contenu surdimensionné |

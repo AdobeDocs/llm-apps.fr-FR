@@ -2,7 +2,7 @@
 source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
 source-wordcount: '2435'
-ht-degree: 1%
+ht-degree: 2%
 ---
 # Manifeste de capture d’écran
 
@@ -21,14 +21,14 @@ Article : `/help/guides/create-app.md`
 
 Répertoire de sortie : `help/assets/guide-infrastructure/`
 
-| Nom de fichier | État et contexte utile | Texte de remplacement suggéré |
+| Nom de fichier | État et contexte utile | Texte alternatif suggéré |
 |---|---|---|
 | `create-options.png` | En-tête de page de bienvenue avec **Créer une application LLM** et **Essayer dans Playground** et leurs légendes ; salutations masquées ; légendes sur les deux boutons | Page d’accueil - Créer une application LLM et essayer dans le laboratoire |
 | `playground-app-details.png` | Boîte de dialogue **Détails de l&#39;application** : nom de la fixation, site web public, **Nous avons atteint votre site web.**, aucun programme sélectionné ; légende sur l&#39;URL du site web et Vérifier le site web. Ignorer après | Créez votre application LLM - Détails de l’application Playground avec une URL de site web vérifiée |
 | `playground-home.png` | Page de l’application du terrain de jeu après la configuration : chemin d’accès au lancement, Environnement de test, cartes d’action générées, Déployer. URL d’environnement de test masquée ; légendes sur Copier l’URL, Gérer les actions, Déployer | Page de l’application Playground : lien de test, actions générées et déploiement. |
 | `playground-repository-access.png` | Paramètres > Général : référentiel (noms masqués) et accès au référentiel avec la ligne d’invitation entourée ; aucune invitation envoyée | Paramètres de l’application - Accès au référentiel |
 | `action-repository.png` | Programme et référentiel Cloud Manager sélectionnés, **Référentiel validé** (en-tête de l’assistant recadré) | Configuration de l’infrastructure d’action - Programme et référentiel Cloud Manager sélectionnés |
-| `widget-source.png` | Source du widget avec **Sélectionnez manuellement le référentiel du widget** (Cloud Manager EDS marqué Bientôt ; en-tête de l’assistant recadré). | Configuration de l’infrastructure des widgets - Source des widgets |
+| `widget-source.png` | Source du widget avec **référentiel de widget Select manuellement** (Cloud Manager EDS marqué Bientôt ; en-tête de l’assistant recadré) | Configuration de l’infrastructure des widgets - Source des widgets |
 | `widget-repository.png` | Référentiel de widgets non GitHub validé, **site Edge Delivery Services** remarque | Configuration de l’infrastructure des widgets : référentiel de widgets validé et son site EDS lié |
 | `settings-repositories.png` | Paramètres > Référentiel avec les cartes de référentiel Cloud Manager et le site lié | Paramètres de l’application - Section Référentiel |
 
@@ -57,7 +57,7 @@ Article : `/help/guides/creating-actions.md`
 
 Répertoire de sortie : `help/assets/guide-creating-actions/`
 
-| Nom de fichier | État et contexte utile | Texte de remplacement suggéré |
+| Nom de fichier | État et contexte utile | Texte alternatif suggéré |
 |---|---|---|
 | `build-choice.png` | Les actions de build sont automatiquement sélectionnées, un site web public est entré et une commande de démarrage stable est incluse, le cas échéant | Actions : choisissez la génération automatique et saisissez un site web public. |
 | `generating.png` | Génération en cours, estimation du temps et Accéder aux actions | Actions - La génération est en cours |
@@ -78,7 +78,7 @@ Article : `/help/guides/create-action.md`
 
 Répertoire de sortie : `help/assets/guide-create-action/`
 
-| Nom de fichier | État et contexte utile | Texte de remplacement suggéré |
+| Nom de fichier | État et contexte utile | Texte alternatif suggéré |
 |---|---|---|
 | `action-basic-info.png` | Détails de l’action : rechercher des produits, son identifiant de code, sa description et les paramètres `category` et `query` | Créer une action : détails de l’action avec des informations sur l’action et des paramètres d’entrée |
 | `action-llm-settings.png` | Paramètres LLM étendus : lecture seule, idempotent, annotations de monde ouvert, textes de statut, visibilité | Créer une action - Paramètres LLM |
@@ -97,7 +97,7 @@ Article : `/help/guides/authentication.md`
 
 Répertoire de sortie : `help/assets/guide-authentication/`
 
-| Nom de fichier | État et contexte utile | Texte de remplacement suggéré |
+| Nom de fichier | État et contexte utile | Texte alternatif suggéré |
 |---|---|---|
 | `auth-core-settings.png` | Évaluation, authentification activée, `https://auth.example.com`, `catalog:read`, `profile:read` et paramètres avancés | Authentification : activez l’authentification et renseignez les paramètres principaux. |
 | `auth-per-action.png` | Actions de correction affichant Aucune, Obligatoire, Facultatif et une portée affectée | Authentification : sélectionnez un mode d’authentification et des portées pour chaque action. |
@@ -119,7 +119,7 @@ Répertoire de sortie : `help/assets/guide-app-variables/`
 Utilisez `GREETING_PREFIX` avec `Good day` comme valeur d’exemple et `Howdy` comme
 valeur de remplacement. Ne capturez jamais une valeur de configuration réelle.
 
-| Nom de fichier | État et contexte utile | Texte de remplacement suggéré |
+| Nom de fichier | État et contexte utile | Texte alternatif suggéré |
 |---|---|---|
 | `variables-empty.png` | Espace de travail d’évaluation vide, sélecteur Workspace et Ajouter | Variables et secrets - espace de travail d’étape vide |
 | `add-variable-dialog.png` | Variable GREETING_PREFIX non enregistrée et avis de prise en charge du secret actuel | Ajouter une variable ou un secret - saisissez GREETING_PREFIX et Good day |
@@ -143,7 +143,7 @@ enregistré ci-dessous. D’autres points de contrôle restent planifiés, mais 
 ajoutez des liens d’image d’article jusqu’à ce que les captures réelles aient été assainies et visuellement
 examiné.
 
-| Nom de fichier | État et contexte utile | Texte de remplacement suggéré |
+| Nom de fichier | État et contexte utile | Texte alternatif suggéré |
 |---|---|---|
 | `extensions-tab.png` | Action enregistrée, soutenue par un widget avec Extensions GPT de conversation sélectionnées | Extensions GPT de conversation - points d’entrée, mode d’affichage et mentions du compositeur |
 | `global-thread-entrypoints.png` | Global et Thread sélectionnés ensemble pour le widget Accueil, avec Fichier décoché | Extensions GPT de conversation - Global et thread sélectionné pour l’action d’accueil |
@@ -217,7 +217,7 @@ Article : `/help/guides/analytics-setup.md`
 
 Répertoire de sortie : `help/assets/guide-analytics/`
 
-| Nom de fichier | État et contexte utile | Texte de remplacement suggéré |
+| Nom de fichier | État et contexte utile | Texte alternatif suggéré |
 |---|---|---|
 | `analytics-settings.png` | Paramètres de l’application, onglet Analytics, Activation d’Analytics, ID de flux de données vide, Exigences développées, Enregistrement des modifications désactivé | Paramètres de l’application, onglet Analytics - Activation d’Analytics, champ d’identifiant de flux de données vide et liste des exigences développée |
 | `datastream-analytics-service.png` | Collecte de données, ajout de service, Adobe Analytics activé avec un identifiant de suite de rapports factice | Ajouter un service : Adobe Analytics activé avec un exemple d’identifiant de suite de rapports |
@@ -239,7 +239,7 @@ Article : `/help/guides/prepare-submission.md`
 
 Répertoire de sortie : `help/assets/guide-submission/`
 
-| Nom de fichier | État et contexte utile | Texte de remplacement suggéré |
+| Nom de fichier | État et contexte utile | Texte alternatif suggéré |
 |---|---|---|
 | `submission-card.png` | Page d’application après un déploiement en production, Préparer la carte d’envoi avec Configuration | Préparer pour l’envoi - Statut et configuration de la préparation en production |
 | `submission-setup.png` | Boîte de dialogue Préparer pour l’envoi, Configurer et préparer, exemples de détails de l’éditeur et les deux icônes enregistrées | Configurer et préparer - Éditeur et informations juridiques, icônes approuvées et Enregistrer les modifications |

@@ -54,14 +54,14 @@ seul le comportement que les preuves disponibles confirment.
 - Distinguer le modèle automatique généré de l’intégration prête pour la production.
 - Évitez les noms de programmes de travail internes, les champs de base de données, les tickets d’implémentation et les détails de pipelines instables.
 - Ne dupliquez pas les tableaux de champs dans les guides ; liez-les à des références.
-- Conserver le frontMATTER et les directives Experience League : `[!DNL]`, &grave;&grave;, `[!IMPORTANT]`, `[!NOTE]` et `[!TIP]`.
+- Conserver le frontMATTER et les directives Experience League : `[!DNL]`, ``, `[!IMPORTANT]`, `[!NOTE]` et `[!TIP]`.
 - Utilisez des liens internes relatifs à la racine : `/help/...`.
 - Utilisez la casse de phrase pour les titres et les en-têtes sauf si une étiquette de produit en exige autrement.
 - Utilisez un texte secondaire d’image descriptive qui explique l’écran et le statut.
 
 ## Normes éditoriales
 
-- Adressez-vous directement au lecteur et utilisez les instructions impératives suivantes : « Sélectionnez Enregistrer » et non « Vous pouvez sélectionner Enregistrer ».
+- Adressez-vous directement au lecteur et utilisez les instructions impératives suivantes : « Enregistrer sous Select » et non « Vous pouvez sélectionner Enregistrer ».
 - Placez l’objectif avant l’action lorsque l’objectif nécessite une explication : « Pour ajouter un paramètre, sélectionnez Ajouter ». Évitez les clauses d’objet redondantes.
 - Préférez une voix active et le présent. Nommez l’acteur quand c’est important : « La plateforme génère le gestionnaire ».
 - Remplacez les références ambiguës telles que « this », « this » ou « it » par un nom spécifique lorsque la référence n’est pas claire.

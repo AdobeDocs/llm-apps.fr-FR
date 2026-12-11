@@ -4,7 +4,7 @@ description: Résolvez les problèmes courants d’infrastructure, de générati
 source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
 source-wordcount: '1674'
-ht-degree: 0%
+ht-degree: 1%
 ---
 
 # Résolution des problèmes {#troubleshooting}
@@ -23,7 +23,7 @@ Commencez par le symptôme observable. Ne partagez pas les informations d’iden
 | **[!UICONTROL Vérifier le site Web]** ne peut pas accéder au site Web | Vérifiez que l’adresse est un site web HTTPS public qui se charge sans se connecter, puis vérifiez à nouveau. Le contrôle ouvre le site de la même manière que la génération d’actions. Voir [Créer une application de terrain de jeu](/help/guides/create-app.md#playground) |
 | Aucun programme AEM n’est disponible. | Demandez à votre administrateur l’accès au programme. Si le chargement a échoué, sélectionnez **Réessayer de charger les programmes** |
 | Les nouveaux référentiels n’apparaissent pas | Ajoutez le référentiel au programme Cloud Manager en tant que référentiel privé et attendez que son statut soit **Prêt**, puis rouvrez la liste des référentiels. Les référentiels hébergés par Adobe dans Cloud Manager ne sont pas pris en charge |
-| Aucun site Edge Delivery Services lié | Un référentiel de widgets qui ne figure pas sur GitHub doit être lié à un site EDS dans Cloud Manager avec l’option Apporter votre propre Git. Liez-le, puis sélectionnez à nouveau **Valider le référentiel**. Voir [Apporter votre propre Git](https://www.aem.live/developer/byo-git) |
+| Aucun site Edge Delivery Services lié | Un référentiel de widgets qui ne figure pas sur GitHub doit être lié à un site EDS dans Cloud Manager avec l’option Apporter votre propre Git. Liez-le, puis sélectionnez à nouveau **Valider le référentiel**. Voir [Apporter votre propre Git](https://www.aem.live/developer/byo-git) |
 | Échec de la validation du référentiel d’action ou de widget | Utilisez un projet existant compatible ou un référentiel vide. Utilisez des référentiels distincts pour les actions et les widgets, puis sélectionnez à nouveau **Valider le référentiel** |
 | Échec de la configuration du site AEM ou de la validation de l’accès (référentiel de widgets GitHub) | Suivez [Configurer l’accès au site AEM](/help/guides/create-app.md#aem-site-access). Pour une nouvelle installation de synchronisation du code, terminez son assistant de page de confirmation. Pour un site existant, conservez l’installation et demandez à un administrateur du site d’accorder à votre compte Adobe l’accès `admin` par l’intermédiaire de l’administration des utilisateurs d’AEM. Vérifiez que la synchronisation du code couvre le référentiel de widgets, puis sélectionnez **Valider la configuration AEM** |
 | Un accès en écriture aux données est requis. | Demandez à un administrateur d’organisation DA d’accorder au compte Adobe utilisé dans les applications LLM l’accès en écriture à tout le contenu du site. Suivez [Accorder l’accès en écriture à DA](/help/guides/create-app.md#da-write-access), connectez-vous avec ce compte, puis sélectionnez **Valider la configuration d’AEM**. Les rôles de site AEM n’accordent pas d’autorisations DA |

@@ -119,7 +119,7 @@ Pour une action **[!UICONTROL requise]** ou **[!UICONTROL facultative]**, ajoute
 
 La sélection de **[!UICONTROL Exiger une authentification pour toutes les actions]** modifie **[!UICONTROL Aucune]** action en **[!UICONTROL Obligatoire]**, mais conserve les actions déjà définies en **[!UICONTROL Facultatif]**. Pour exiger la connexion pour chaque action, modifiez les **[!UICONTROL lignes facultatives]** restantes en **[!UICONTROL Obligatoires]** individuellement. Décocher la case renvoie chaque action à **[!UICONTROL Aucune]**.
 
-Sélectionnez **[!UICONTROL Enregistrer]** lorsque vous avez terminé. Les modifications du mode d’authentification et de l’étendue sont enregistrées avec les paramètres au niveau de l’application.
+Select **[!UICONTROL Enregistrez]** lorsque vous avez terminé. Les modifications du mode d’authentification et de l’étendue sont enregistrées avec les paramètres au niveau de l’application.
 
 >[!IMPORTANT]
 >

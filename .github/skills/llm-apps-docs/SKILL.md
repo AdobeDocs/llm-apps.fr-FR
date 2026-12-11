@@ -61,7 +61,7 @@ seul le comportement que les preuves disponibles confirment.
 
 ## Normes éditoriales
 
-- Adressez-vous directement au lecteur et utilisez les instructions impératives suivantes : « Sélectionnez Enregistrer » et non « Vous pouvez sélectionner Enregistrer ».
+- Adressez-vous directement au lecteur et utilisez les instructions impératives suivantes : « Enregistrer sous Select » et non « Vous pouvez sélectionner Enregistrer ».
 - Placez l’objectif avant l’action lorsque l’objectif nécessite une explication : « Pour ajouter un paramètre, sélectionnez Ajouter ». Évitez les clauses d’objet redondantes.
 - Préférez une voix active et le présent. Nommez l’acteur quand c’est important : « La plateforme génère le gestionnaire ».
 - Remplacez les références ambiguës telles que « this », « this » ou « it » par un nom spécifique lorsque la référence n’est pas claire.

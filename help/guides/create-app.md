@@ -104,7 +104,7 @@ Sur la page d’accueil, sélectionnez **[!UICONTROL Créer une application LLM]
 
 - Les autorisations de gestion des applications dans l&#39;environnement AEM auquel l&#39;application appartiendra : l&#39;accès à son programme [!DNL Cloud Manager], le rôle **Développeur**, un droit [!DNL App Builder] et l&#39;appartenance à l&#39;environnement **Administrateurs AEM**. Voir [Autorisations de création et de gestion des applications](/help/guides/permissions.md).
 - Deux référentiels dans le même programme [!DNL Cloud Manager], un pour les gestionnaires d’action et un pour les widgets. Les référentiels vides conviennent, y compris un référentiel contenant uniquement le fichier LISEZ-MOI et son hôte Git créés.
-- Les deux référentiels [ ont été ajoutés à Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) en tant que référentiels privés, avec la propriété validée et le statut **Prêt**. [!DNL Cloud Manager] doit pouvoir y écrire ; un jeton d&#39;accès en lecture seule ne suffit pas.
+- Les deux référentiels [&#x200B; ont été ajoutés à Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) en tant que référentiels privés, avec la propriété validée et le statut **Prêt**. [!DNL Cloud Manager] doit pouvoir y écrire ; un jeton d&#39;accès en lecture seule ne suffit pas.
 
 Seuls les référentiels que vous hébergez sont répertoriés. Les référentiels hébergés par Adobe dans [!DNL Cloud Manager] ne sont pas pris en charge.
 

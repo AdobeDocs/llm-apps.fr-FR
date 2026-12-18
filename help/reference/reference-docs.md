@@ -1,10 +1,10 @@
 ---
 title: Champs d’action et de widget
 description: Définitions de champ pour les métadonnées d’action, les paramètres, les widgets, les CSP et les autorisations dans les applications Adobe LLM.
-source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1197'
-ht-degree: 3%
+source-wordcount: '1207'
+ht-degree: 2%
 ---
 
 # Champs d’action et de widget {#action-widget-configuration}
@@ -125,7 +125,7 @@ La politique de sécurité du contenu contrôle les domaines externes avec lesqu
 
 ## Champs d’extension ChatGPT {#chatgpt-extension-fields}
 
-Ces paramètres facultatifs utilisent les métadonnées d’extension OpenAI. Les points d’entrée globaux fonctionnent également dans [!DNL Claude] avec les mêmes métadonnées et la même configuration `openai/`. Cette compatibilité ne s’étend pas aux autres paramètres de cette section. La disponibilité varie selon l’hôte et le client. Pour connaître les exigences et les étapes, voir [Configurer les extensions de ChatGPT](/help/guides/chatgpt-extensions.md).
+Ces paramètres facultatifs utilisent les métadonnées d’extension OpenAI. Les points d’entrée globaux fonctionnent également dans [!DNL Claude] avec les mêmes métadonnées et la même configuration `openai/`, et **l’affichage initial** définit également la préférence d’affichage [!DNL Claude]. Les autres paramètres de cette section s&#39;appliquent uniquement à [!DNL ChatGPT]. La disponibilité varie selon l’hôte et le client. Pour connaître les exigences et les étapes, voir [Configurer les extensions de ChatGPT](/help/guides/chatgpt-extensions.md).
 
 ### Points d’entrée et icônes d’action
 
@@ -145,9 +145,8 @@ Ces paramètres de widget sont distincts des points d’entrée. L’hôte chois
 
 | Champ | Choix et comportement par défaut |
 |---|---|
-| **Afficher lors du lancement par le modèle** | `inline`, `fullscreen` ou **Aucune préférence** |
 | **Modes d’affichage des ressources pris en charge** | **En ligne**, **Plein écran** ou les deux. Aucune sélection ne laisse les paramètres par défaut de l’hôte en vigueur |
-| **Affichage initial des ressources** | **Hôte par défaut**, **Inline** ou **Plein écran**. Lorsque les modes pris en charge sont sélectionnés, le mode initial doit être inclus |
+| **Affichage initial** | **Hôte par défaut**, **Inline** ou **Plein écran**. S’applique à [!DNL ChatGPT], y compris les lancements par le modèle, et à [!DNL Claude], où **Plein écran** demande le panneau latéral. Lorsque les modes pris en charge sont sélectionnés, le mode initial doit être inclus |
 
 ### Mentions du compositeur
 

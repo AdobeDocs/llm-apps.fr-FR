@@ -2,9 +2,9 @@
 title: Apporter votre propre projet Edge Delivery Services
 description: Connecter un projet Adobe Edge Delivery Services existant à une action Adobe LLM Apps.
 hidefromtoc: true
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '901'
+source-wordcount: '926'
 ht-degree: 2%
 ---
 
@@ -28,6 +28,7 @@ Vous avez besoin des éléments suivants :
 - Autorisation d’ajouter des dépendances et de créer des blocs dans ce référentiel.
 - Autorisation de configurer les en-têtes de réponse pour le site EDS.
 - Une action dans [!DNL LLM Apps] avec un gestionnaire qui renvoie `structuredContent`.
+- Pour une application disposant de vos propres référentiels, [autorisation de modifier l&#39;application](/help/guides/permissions.md#own-repositories). Si l’application affiche **[!UICONTROL Lecture seule]**, voir [Applications en lecture seule](/help/guides/permissions.md#read-only).
 
 Lorsque vous liez un référentiel existant, la plateforme recherche `scripts/aem.js`, `blocks/`, `styles/styles.css` et `head.html`. L’incorporation importe également `scripts/scripts.js` et appelle sa fonction `decorateMain` exportée pour préparer les blocs. Gardez intact le contrat de chargement des blocs EDS. Les fichiers requis seuls ne confirment pas qu’un projet fortement personnalisé s’affiche correctement.
 
@@ -148,7 +149,7 @@ Pour plus d’informations sur la configuration EDS, consultez le [Service de co
 
 ## Configuration de l’action
 
-Dans [!DNL LLM Apps], ouvrez l’action et sélectionnez **[!UICONTROL Détails du widget LLM]**. Sous **[!UICONTROL Informations sur le widget]**, définissez **[!UICONTROL Type de widget]** sur **[!UICONTROL EDS]**, puis développez **[!UICONTROL URL de modèle]**.
+Dans [!DNL LLM Apps], ouvrez l’action et sélectionnez **[!UICONTROL Détails du widget LLM]**. Sous **[!UICONTROL Informations sur le widget]**, définissez **[!UICONTROL Type de widget]** sur **[!UICONTROL Bloc Edge Delivery Services]**, puis développez **[!UICONTROL URL de modèle]**.
 
 Enter :
 
@@ -166,7 +167,7 @@ Enter :
 
 Remplacez les exemples par l’origine et la page du site de travail que vous avez vérifiées ci-dessus. Configurez les domaines CSP et les autorisations de navigateur avec le privilège minimum. L’origine EDS doit être autorisée pour les deux connexions, telles que la récupération page-fragment, et les ressources, telles que les scripts et les styles de bloc. Ajoutez d’autres origines uniquement lorsque le widget l’exige.
 
-Sélectionnez **[!UICONTROL Enregistrer les modifications]**, puis redéployer sur l’environnement que vous testez. La configuration de widget enregistrée ne met pas à jour le serveur MCP en cours d’exécution avant le déploiement.
+Select **[!UICONTROL Enregistrez les modifications]**, puis redéployez-les dans l’environnement que vous testez. La configuration de widget enregistrée ne met pas à jour le serveur MCP en cours d’exécution avant le déploiement.
 
 Pour les définitions de champ, voir [Champs d&#39;action et de widget](/help/reference/reference-docs.md).
 

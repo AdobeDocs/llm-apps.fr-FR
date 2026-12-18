@@ -1,9 +1,9 @@
 ---
 title: Dépannage des applications Adobe LLM
 description: Résolvez les problèmes courants d’infrastructure, de génération d’actions, de gestionnaire, de widget, de déploiement, d’authentification et de connexion à la plateforme LLM.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1674'
+source-wordcount: '1847'
 ht-degree: 1%
 ---
 
@@ -20,8 +20,12 @@ Commencez par le symptôme observable. Ne partagez pas les informations d’iden
 | Symptôme | Quoi essayer |
 |---------|-------------|
 | Échec de la configuration de l’application Playground | Lisez l&#39;erreur sous **[!UICONTROL L&#39;installation n&#39;a pas terminé]**, puis sélectionnez **[!UICONTROL Réessayer]**. Si la page ne peut pas vérifier la progression, sélectionnez **[!UICONTROL Vérifier à nouveau]** ; l’installation se poursuit en arrière-plan. Si **[!UICONTROL Votre application n&#39;a pas été déployée dans l&#39;environnement intermédiaire]** s&#39;affiche, passez en revue les actions et déployez l&#39;application vous-même. Voir [Créer une application de terrain de jeu](/help/guides/create-app.md#playground-setup) |
-| **[!UICONTROL Vérifier le site Web]** ne peut pas accéder au site Web | Vérifiez que l’adresse est un site web HTTPS public qui se charge sans se connecter, puis vérifiez à nouveau. Le contrôle ouvre le site de la même manière que la génération d’actions. Voir [Créer une application de terrain de jeu](/help/guides/create-app.md#playground) |
 | Aucun programme AEM n’est disponible. | Demandez à votre administrateur l’accès au programme. Si le chargement a échoué, sélectionnez **Réessayer de charger les programmes** |
+| Aucun environnement AEM n’est éligible ou vous ne pouvez pas en créer dans l’environnement sélectionné | Vous avez besoin du rôle de développeur, d’un accès App Builder actif et d’une adhésion sous **Utilisateurs** dans le profil Administrateurs AEM pour créer ou publier dans cet environnement. Voir [Autorisations de création et de gestion des applications](/help/guides/permissions.md#own-repositories) |
+| L&#39;application affiche **[!UICONTROL Lecture seule]** ou ses boutons ne sont pas disponibles | Select **[!UICONTROL Lecture seule]** pour voir l&#39;accès manquant, puis demandez-le à votre administrateur. Si **[!UICONTROL Nous n&#39;avons pas pu vérifier votre accès.]** s’affiche à la place, actualisez la page. Voir [Applications en lecture seule](/help/guides/permissions.md#read-only) |
+| Une modification ou un déploiement échoue avec une erreur d’autorisation | Chaque modification apportée à une application avec vos propres référentiels nécessite le même accès. Rechargez la page. Si l&#39;application affiche **[!UICONTROL En lecture seule]**, sélectionnez-la pour voir l&#39;accès manquant, puis demandez-le à votre administrateur. Voir [Autorisations de création et de gestion des applications](/help/guides/permissions.md#own-repositories) |
+| **[!UICONTROL Lier cette application à un environnement AEM]** apparaît | L’application a été créée avant que les applications ne soient liées à un environnement, de sorte que personne ne peut la modifier. Select son environnement et son programme si l&#39;application n&#39;en a pas, sélectionnez **[!UICONTROL Lier l&#39;application]**. Voir [Lier une application existante](/help/guides/permissions.md#link-existing-app) |
+| La validation du référentiel demande le rôle Développeur ou l’accès Administrateurs AEM | Demandez à votre administrateur l’accès indiqué, puis sélectionnez à nouveau **Valider le référentiel**. Voir [Autorisations de création et de gestion des applications](/help/guides/permissions.md#own-repositories) |
 | Les nouveaux référentiels n’apparaissent pas | Ajoutez le référentiel au programme Cloud Manager en tant que référentiel privé et attendez que son statut soit **Prêt**, puis rouvrez la liste des référentiels. Les référentiels hébergés par Adobe dans Cloud Manager ne sont pas pris en charge |
 | Aucun site Edge Delivery Services lié | Un référentiel de widgets qui ne figure pas sur GitHub doit être lié à un site EDS dans Cloud Manager avec l’option Apporter votre propre Git. Liez-le, puis sélectionnez à nouveau **Valider le référentiel**. Voir [Apporter votre propre Git](https://www.aem.live/developer/byo-git) |
 | Échec de la validation du référentiel d’action ou de widget | Utilisez un projet existant compatible ou un référentiel vide. Utilisez des référentiels distincts pour les actions et les widgets, puis sélectionnez à nouveau **Valider le référentiel** |
@@ -47,7 +51,7 @@ Commencez par le symptôme observable. Ne partagez pas les informations d’iden
 |---------|-------------|
 | Le widget n’est pas rendu | Vérifiez l’URL du script, l’URL du widget, le HTTPS, la publication EDS, les domaines CSP et les en-têtes CORS |
 | Le widget s’affiche mais n’affiche aucune donnée. | Appelez le gestionnaire avec MCP Inspector et comparez sa forme `structuredContent` aux champs lus depuis `bridge.toolResult` |
-| Le widget fonctionne en prévisualisation directe, mais pas dans le ChatGPT | L’aperçu direct peut utiliser des données d’exemple. Testez le résultat du gestionnaire déployé et vérifiez que l’origine EDS est autorisée par CORS et CSP. |
+| Le widget fonctionne en prévisualisation directe, mais pas dans la plateforme LLM. | L’aperçu direct peut utiliser des données d’exemple. Testez le résultat du gestionnaire déployé et vérifiez que l’origine EDS est autorisée par CORS et CSP. |
 | Requête du navigateur bloquée | Ajoutez uniquement l’origine requise au champ CSP correct et redéployez |
 | L’éditeur d’en-têtes HTTP ne peut pas enregistrer la configuration | Utilisez le [service de configuration AEM](https://aem.live/docs/config-service-setup) ou demandez à l’administrateur EDS d’initialiser la configuration des en-têtes de site |
 

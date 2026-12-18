@@ -1,9 +1,9 @@
 ---
 title: Configurer les extensions de ChatGPT
 description: Configurez les extensions ChatGPT, y compris les points d'entrée globaux également pris en charge dans Claude, avec les exigences et le dépannage.
-source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1891'
+source-wordcount: '1906'
 ht-degree: 0%
 ---
 
@@ -13,7 +13,7 @@ ht-degree: 0%
 >
 >Les applications LLM sont disponibles pour tous les clients AEM Sites Cloud Service afin qu’ils puissent développer et gérer leurs propres applications. Une fois le comptage commencé, chaque appel d’application est comptabilisé dans les demandes de contenu AEM Sites du client. Adobe annoncera le taux de contrôle et la date de début avant que le contrôle ne prenne effet.
 
-Ces paramètres utilisent les métadonnées d’extension OpenAI et sont configurés dans les **[!UICONTROL Extensions ChatGPT]**. **Les points d’entrée globaux fonctionnent également dans[!DNL Claude]** en utilisant les mêmes métadonnées `openai/` ; aucune configuration distincte n’est nécessaire. Cette compatibilité s’applique uniquement aux points d’entrée globaux, et non aux points d’entrée de thread ou de fichier, aux préférences d’affichage, aux mentions du compositeur ou aux fonctionnalités de widget ChatGPT supplémentaires dans ce guide.
+Ces paramètres utilisent les métadonnées d’extension OpenAI et sont configurés dans les **[!UICONTROL Extensions ChatGPT]**. **Les points d’entrée globaux fonctionnent également dans[!DNL Claude]** en utilisant les mêmes métadonnées `openai/` ; aucune configuration distincte n’est nécessaire. La préférence **[!UICONTROL Affichage initial]** s&#39;applique également à [!DNL Claude]. Les points d&#39;entrée de thread et de fichier, les modes d&#39;affichage pris en charge, les mentions du compositeur et les fonctionnalités supplémentaires du widget ChatGPT dans ce guide s&#39;appliquent uniquement à [!DNL ChatGPT].
 
 Utilisez les **[!UICONTROL extensions ChatGPT]** pour permettre aux utilisateurs d&#39;ouvrir directement votre application, de la conserver à côté d&#39;une conversation, d&#39;afficher les fichiers pris en charge ou de rechercher des éléments lors de la composition d&#39;un message.
 
@@ -25,7 +25,7 @@ Les contours rouges des captures d’écran mettent en surbrillance les commande
 
 Vous avez besoin des éléments suivants :
 
-- Une application LLM existante, l’autorisation de modifier ses actions et une action de travail pour la tâche.
+- Application LLM existante, autorisation de la modifier et action de travail pour la tâche. Si l’application affiche **[!UICONTROL Lecture seule]**, voir [Applications en lecture seule](/help/guides/permissions.md#read-only).
 - Widget publié pour l’ouverture directe ou l’affichage de fichiers. Les actions de texte uniquement peuvent fournir une recherche de mention, mais pas de points d’entrée.
 - `@adobe/llm-apps-runtime` 1.3.0 et, pour les fonctionnalités de widget, `@adobe/llmapps-sdk` 0.2.1, ou des versions ultérieures prises en charge. Demandez au responsable de l’application de confirmer les deux versions et de mettre à jour les scripts de widget diffusés si nécessaire.
 - Une application connectée et un client compatible Pour [!DNL ChatGPT], vérifiez la [prise en charge de la plateforme](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support).
@@ -95,7 +95,7 @@ Nécessite **Claude Pro, Max, Ultra, Team ou Enterprise** avec la [nouvelle exp�
 Pour ouvrir un point d’entrée global dans **[!DNL Claude]** :
 
 1. [Connectez votre application à Claude](/help/guides/test-in-claude.md#add-the-custom-connector).
-1. Sélectionnez **[!UICONTROL Artefacts]** dans la barre latérale. Sous **[!UICONTROL Créer quelque chose de nouveau]**, sélectionnez le point d’entrée de votre application. Faites défiler la ligne si nécessaire.
+1. Select **[!UICONTROL Artefacts]** dans la barre latérale. Sous **[!UICONTROL Créer quelque chose de nouveau]**, sélectionnez le point d’entrée de votre application. Faites défiler la ligne si nécessaire.
 1. Vous pouvez également sélectionner **+** à côté de **[!UICONTROL Artefacts]** dans la barre latérale et choisir le point d’entrée dans le menu. Dans cet exemple, sélectionnez **Accueil** sous l’application connectée **tester les applications llm**.
 
 ![Menu Artefacts Claude affichant le point d&#39;entrée global d&#39;accueil pour le connecteur d&#39;applications llm de test connecté](/help/assets/guide-chatgpt-extensions/claude-global-entrypoint-menu.png)
@@ -110,7 +110,7 @@ Les points d&#39;entrée de fichier nécessitent un bureau [!DNL ChatGPT].
 
 Pour une visionneuse de catalogue CSV préparée :
 
-1. Cochez la case **[!UICONTROL Fichier]**, sélectionnez **[!UICONTROL Ajouter une extension]** et saisissez `.csv`. Ajoutez chaque extension prise en charge dans son propre champ.
+1. Select la case à cocher **[!UICONTROL Fichier]**, sélectionnez **[!UICONTROL Ajouter une extension]** et saisissez `.csv`. Ajoutez chaque extension prise en charge dans son propre champ.
 1. Sous **[!UICONTROL Détails de l’action]** > **[!UICONTROL Paramètres d’entrée]**, confirmez un paramètre **Objet** nommé `file` qui accepte `name` et `resourceUri`. La sélection de Fichier ajoute une entrée Objet facultative s&#39;il n&#39;existe aucun paramètre `file` ; vérifiez toute définition existante. Aucune autre entrée ne peut être requise. Garder `file` facultatif si Global ou Thread est également sélectionné.
 1. Dans un client de bureau pris en charge, ouvrez un fichier `.csv` non sensible avec votre application.
 
@@ -124,13 +124,12 @@ Pour une visionneuse de catalogue CSV préparée :
 
 Sous **[!UICONTROL Mode d&#39;affichage]** :
 
-1. Définissez **[!UICONTROL Afficher lors du lancement par le modèle]** sur `inline`, `fullscreen` ou **[!UICONTROL Aucune préférence]**.
-1. Sélectionnez les **[!UICONTROL modes d’affichage des ressources pris en charge]** du widget : en ligne, plein écran, ou les deux. Ne cochez pas ces deux options pour utiliser les paramètres par défaut de l&#39;hôte.
-1. Choisissez **[!UICONTROL Affichage initial des ressources]**. Si vous avez sélectionné les modes pris en charge, le mode initial doit être inclus.
+1. Select des **[!UICONTROL modes d’affichage des ressources pris en charge par le widget]** : **[!UICONTROL En ligne]**, **[!UICONTROL Plein écran]**, ou les deux. Ne cochez pas ces deux options pour utiliser les paramètres par défaut de l&#39;hôte.
+1. Définissez **[!UICONTROL Affichage initial]** sur **[!UICONTROL Hôte par défaut]**, **[!UICONTROL En ligne]** ou **[!UICONTROL Plein écran]**. Si vous avez sélectionné les modes pris en charge, le mode initial doit être inclus. La même préférence s’applique lorsque le modèle lance le widget et dans [!DNL Claude].
 
-Ce sont des préférences ; [!DNL ChatGPT] choisit la présentation finale. Le mode Plein écran ne crée pas d’onglet de panneau latéral : utilisez un point d’entrée Thread pour cela.
+Il s’agit des préférences ; l’hôte choisit la présentation finale. Le mode Plein écran ne crée pas d’onglet de panneau latéral : utilisez un point d’entrée Thread pour cela.
 
-![Mode d&#39;affichage : mode en ligne et plein écran non coché, affichage initial des ressources défini sur Hôte par défaut et lancement du modèle défini sur Aucune préférence](/help/assets/guide-chatgpt-extensions/display-settings.png)
+![Mode d&#39;affichage : affichage intégré et plein écran décoché et affichage initial défini sur Hôte par défaut ; les contours rouges marquent les deux paramètres](/help/assets/guide-chatgpt-extensions/display-settings.png)
 
 Vérifiez que le widget reste utilisable dans chaque mode que vous annoncez.
 
@@ -176,7 +175,7 @@ La messagerie de widget de base et d’autres API SDK standard ne sont pas acces
 
 ## Modification ou suppression d’une extension {#change-or-remove}
 
-Dans le même onglet, décochez la case du point d&#39;entrée ou désactivez **[!UICONTROL Activer les mentions du compositeur]**. Effacez le fichier s’il ne reste aucune extension. Pour supprimer l’icône partagée, sélectionnez **[!UICONTROL Effacer l’icône]**. Pour restaurer les paramètres d&#39;affichage par défaut, sélectionnez **[!UICONTROL Aucune préférence]**, effacez les modes pris en charge, puis sélectionnez **[!UICONTROL Hôte par défaut]**.
+Dans le même onglet, décochez la case du point d&#39;entrée ou désactivez **[!UICONTROL Activer les mentions du compositeur]**. Effacez le fichier s’il ne reste aucune extension. Pour supprimer l’icône partagée, sélectionnez **[!UICONTROL Effacer l’icône]**. Pour restaurer les paramètres d&#39;affichage par défaut, effacez les modes pris en charge et définissez **[!UICONTROL Affichage initial]** sur **[!UICONTROL Hôte par défaut]**.
 
 La suppression d’un point d’entrée ne supprime pas les fichiers d’action ou d’utilisateur. Voir [règles et définitions de champ](/help/reference/reference-docs.md#chatgpt-extension-fields).
 
@@ -189,13 +188,13 @@ La suppression d’un point d’entrée ne supprime pas les fichiers d’action 
 | Échec de la configuration ou de l’affichage des fichiers | Ajoutez une extension prise en charge, confirmez l’entrée Objet `file` et utilisez un client de bureau compatible. Le widget doit implémenter ce format de fichier |
 | Échec de l’enregistrement du fichier | Confirmez la prise en charge de la modification et l’autorisation d’écriture. Réconcilier les conflits au lieu de remplacer le contenu plus récent ; réduire le contenu surdimensionné |
 | Impossible d’enregistrer l’URL de l’icône | Saisissez une URL d’image ou de données valide, ou effacez l’icône facultative. Préférer une URL d’image HTTPS publique |
-| Le paramètre d’affichage est rejeté ou ignoré | Incluez le mode initial parmi les modes pris en charge. ChatGPT contrôle la présentation finale |
+| Le paramètre d’affichage est rejeté ou ignoré | Incluez le mode initial parmi les modes pris en charge. L’hôte contrôle la présentation finale |
 | Les mentions ne peuvent pas être activées | Vérifiez le comportement en lecture seule, la visibilité de l’application et l’entrée `query`. Enregistrez la suppression de l’ancien fournisseur avant d’activer son remplacement |
 | La recherche ne renvoie aucun élément ou une erreur | Essayez un élément connu. Les résultats vides peuvent être valides ; signalez les éléments connus manquants ou les erreurs au responsable de la recherche |
-| Impossible de charger les actions | Utilisez **[!UICONTROL Réessayer de charger les actions de l’application]** ou **[!UICONTROL Actualiser les actions de l’application]** lorsqu’elles sont proposées |
+| Impossible de charger les actions | Utiliser **[!UICONTROL Réessayer de charger les actions de l’application]** lorsqu’elles sont proposées |
 | Échec de la création du brouillon | Vérifiez le support client. N’envoyez pas automatiquement un message conçu comme brouillon |
 | Les modifications enregistrées sont manquantes | Déployez dans l’environnement testé, actualisez la connexion et vérifiez que les modifications du widget sont publiées. |
-| Le point d’entrée des paramètres non pris en charge bloque l’enregistrement | Cochez les cases Global, Thread ou Fichier prises en charge, ou laissez toutes les cases décochées |
+| Le point d’entrée des paramètres non pris en charge bloque l’enregistrement | Select les cases à cocher globales, de threads ou de fichiers prises en charge, ou laissez-les toutes décochées |
 
 Pour obtenir de l’aide, enregistrez l’application, l’environnement, le client, l’étape en échec et l’erreur visible. N’incluez pas de jetons, d’URL privées ou de données sensibles.
 

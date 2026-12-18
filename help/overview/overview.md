@@ -1,9 +1,9 @@
 ---
 title: Présentation des applications Adobe LLM
 description: Découvrez ce qu’est une application Adobe LLM, son fonctionnement et comment commencer à la créer.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: fbc1bfee7703e26ab739e08d214846d562bee95d
 workflow-type: tm+mt
-source-wordcount: '631'
+source-wordcount: '693'
 ht-degree: 1%
 ---
 
@@ -11,7 +11,13 @@ ht-degree: 1%
 
 ## Qu&#39;est-ce que [!DNL Adobe LLM Apps] ?
 
+>[!NOTE]
+>
+>Les applications Adobe LLM sont disponibles pour tous les clients AEM as a Cloud Service et AEM 6.5 AMS.
+
 [!DNL Adobe LLM Apps] permet à votre marque de proposer des actions utiles, telles que la découverte de produits, les contrôles de disponibilité ou les réservations de services, dans les assistants d’IA pris en charge, tels que [!DNL ChatGPT] et [!DNL Claude].
+
+**Dans ce guide :** Découvrez la fonction de [!DNL LLM Apps], les concepts clés d&#39;une application et comment commencer à créer votre première application.
 
 >[!VIDEO](https://video.tv.adobe.com/v/3504877/?captions=fre_fr&learn=on&enablevpops)
 
@@ -76,6 +82,8 @@ Créez votre application en trois étapes :
 1. [Créez votre application](/help/guides/create-app.md). Sélectionnez **[!UICONTROL Essayer dans Playground]** pour obtenir une application prête à tester créée à partir de votre site web, ou **[!UICONTROL Créer une application LLM]** pour utiliser vos propres référentiels ajoutés à [!DNL Cloud Manager].
 2. [Créez vos actions](/help/guides/creating-actions.md). Une application Playground génère, révise et déploie automatiquement ses actions dans l’environnement d’évaluation. Pour une application disposant de vos propres référentiels, demandez à la plateforme d’analyser votre site web et de générer des actions, ou créez-les vous-même.
 3. [Déployez et testez l’application](/help/guides/deploy-your-app.md). Examinez le travail généré, déployez-le dans l’environnement d’évaluation et testez-le dans une plateforme LLM prise en charge.
+
+Pour créer ou modifier une application avec vos propres référentiels, vous avez besoin d’autorisations [!DNL Cloud Manager], Admin Console et AEM spécifiques ; voir [Autorisations de création et de gestion d’applications](/help/guides/permissions.md).
 
 La génération automatique vous donne un point de départ avec un exemple de comportement. Avant de mettre l’application à la disposition des clients, [connectez vos gestionnaires à vos systèmes](/help/guides/customize-handler.md) et [personnalisez les widgets](/help/guides/widgets.md).
 

@@ -1,9 +1,9 @@
 ---
 title: Configuration des variables et secrets d’application
 description: Ajoutez des variables spécifiques à un environnement à votre application Adobe LLM, lisez-les dans un gestionnaire d’actions, déployez et résolvez les problèmes courants.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1184'
+source-wordcount: '1216'
 ht-degree: 1%
 ---
 
@@ -27,6 +27,7 @@ Les variables contiennent des paramètres non sensibles. Les secrets sont destin
 
 Vous avez besoin des éléments suivants :
 
+- **Autorisation de modifier l&#39;application.** Pour une application disposant de vos propres référentiels, si l’application affiche **[!UICONTROL Lecture seule]**, vous ne pouvez pas ajouter, mettre à jour ou supprimer de variables. Voir [Autorisations de création et de gestion des applications](/help/guides/permissions.md#read-only).
 - **Accédez au référentiel de gestionnaires de votre application** pour mettre à jour les gestionnaires qui doivent lire des variables.
 - **`@adobe/llm-apps-runtime`version 1.1.0 ou ultérieure** dans ce référentiel. Vérifiez la version avant d’utiliser l’assistant ci-dessous.
 
@@ -122,7 +123,7 @@ Pour configurer l’autre environnement, sélectionnez-le dans **[!UICONTROL Wor
 
 ### Mettre à jour une variable {#update-or-delete}
 
-1. Sélectionnez le contrôle d’édition sur la ligne de la variable.
+1. Select le contrôle d’édition sur la ligne de la variable.
 2. Vérifiez la **[!UICONTROL valeur actuelle]** de la variable et saisissez une **[!UICONTROL nouvelle valeur]**.
 
    ![Mettre à jour GREETING_PREFIX — remplacer Good day par Howdy](/help/assets/guide-app-variables/update-variable-dialog.png)
@@ -135,7 +136,7 @@ La mise à jour d’une variable ne modifie que sa valeur. Vous **ne pouvez pas*
 ### Supprimer une variable {#delete-a-variable}
 
 1. Vérifiez si une action nécessite toujours la variable . Si nécessaire, mettez à jour et poussez le gestionnaire **first**.
-2. Sélectionnez le contrôle de suppression sur la ligne de la variable. Pour supprimer plusieurs entrées, cochez leurs cases et choisissez **[!UICONTROL Supprimer]**.
+2. Select la commande de suppression sur la ligne de la variable. Pour supprimer plusieurs entrées, cochez leurs cases et choisissez **[!UICONTROL Supprimer]**.
 3. Vérifiez les noms dans la boîte de dialogue de confirmation, puis sélectionnez **[!UICONTROL Supprimer]**.
 
    ![Supprimer le PRÉFIXE_SALUTATIONS — Confirmer la suppression définitive](/help/assets/guide-app-variables/delete-variable-dialog.png)

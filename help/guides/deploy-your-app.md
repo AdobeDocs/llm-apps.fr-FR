@@ -1,9 +1,9 @@
 ---
 title: Déploiement de l’application
 description: Découvrez comment déployer votre application LLM Adobe vers les environnements d’évaluation et de production à l’aide de l’interface utilisateur des applications LLM.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '458'
+source-wordcount: '486'
 ht-degree: 0%
 ---
 
@@ -17,11 +17,13 @@ Une fois que vous avez révisé les actions générées ou envoyé votre propre 
 
 **Dans ce guide :** Découvrez comment déployer votre application dans l’environnement intermédiaire, vérifier le résultat du déploiement et copier son URL de serveur MCP pour le test. Déploiement en production une fois le test terminé.
 
+Pour déployer une application avec vos propres référentiels, vous avez besoin de l’autorisation [pour modifier l’application](/help/guides/permissions.md#own-repositories). Si l’application affiche **[!UICONTROL Lecture seule]**, **[!UICONTROL Déployer]** n’est pas disponible ; voir [Applications en lecture seule](/help/guides/permissions.md#read-only).
+
 ## Démarrer le déploiement
 
 Ouvrez la page Détails de l’application et sélectionnez **[!UICONTROL Déployer]**.
 
-Sélectionnez l’environnement cible, puis sélectionnez **[!UICONTROL Déployer]**.
+Select l’environnement cible, puis sélectionnez **[!UICONTROL Déployer]**.
 
 Si vos gestionnaires utilisent [des variables d’application](/help/guides/app-variables.md), configurez-les pour l’environnement cible avant de procéder au déploiement. Les variables ajoutées, mises à jour ou supprimées prennent effet dans ce déploiement. Les variables d’évaluation et de production ont des valeurs indépendantes.
 
@@ -40,13 +42,13 @@ Le déploiement s’exécute en quatre étapes :
 
 ## Après un déploiement réussi
 
-Une fois toutes les étapes terminées, la boîte de dialogue affiche **Déploiement réussi**.
+Une fois toutes les étapes terminées, la boîte de dialogue affiche **[!UICONTROL Déploiement réussi]**.
 
-Pour fermer la boîte de dialogue, sélectionnez **Fermer**. Sur la page Détails de l’application, faites défiler l’écran jusqu’à **[!UICONTROL Tester l’application]** :
+Pour fermer la boîte de dialogue, sélectionnez **[!UICONTROL Fermer]**. Sur la page Détails de l’application, faites défiler l’écran jusqu’à **[!UICONTROL Tester l’application]** :
 
 ![Détails de l&#39;application — Copiez l&#39;URL du serveur MCP](/help/assets/guide-onboarding-agent/app-mcp-url.png)
 
-Chaque environnement déployé affiche une URL de serveur MCP. Sélectionnez **[!UICONTROL Copier l’URL]** et utilisez-la pour créer un plug-in ou un connecteur dans la plateforme LLM cible.
+Chaque environnement déployé affiche une URL de serveur MCP. Select **[!UICONTROL Copiez l’URL]** et utilisez-la pour créer un module externe ou un connecteur dans la plateforme LLM cible.
 
 La section **Historique de déploiement** affiche les 10 derniers déploiements :
 

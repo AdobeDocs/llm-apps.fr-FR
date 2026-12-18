@@ -1,7 +1,7 @@
 ---
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2435'
+source-wordcount: '2517'
 ht-degree: 2%
 ---
 # Manifeste de capture d’écran
@@ -24,15 +24,20 @@ Répertoire de sortie : `help/assets/guide-infrastructure/`
 | Nom de fichier | État et contexte utile | Texte alternatif suggéré |
 |---|---|---|
 | `create-options.png` | En-tête de page de bienvenue avec **Créer une application LLM** et **Essayer dans Playground** et leurs légendes ; salutations masquées ; légendes sur les deux boutons | Page d’accueil - Créer une application LLM et essayer dans le laboratoire |
-| `playground-app-details.png` | Boîte de dialogue **Détails de l&#39;application** : nom de la fixation, site web public, **Nous avons atteint votre site web.**, aucun programme sélectionné ; légende sur l&#39;URL du site web et Vérifier le site web. Ignorer après | Créez votre application LLM - Détails de l’application Playground avec une URL de site web vérifiée |
+| `playground-app-details.png` | Boîte de dialogue **Détails de l’application** : nom de l’appareil, site web public, programme AEM et environnement AEM sélectionnés (valeurs masquées), et remarque des responsables ; légende sur **Qui peut gérer cette application ?**. Ignorer après | Création de votre application LLM - Informations sur l’application Playground avec le programme et l’environnement AEM |
 | `playground-home.png` | Page de l’application du terrain de jeu après la configuration : chemin d’accès au lancement, Environnement de test, cartes d’action générées, Déployer. URL d’environnement de test masquée ; légendes sur Copier l’URL, Gérer les actions, Déployer | Page de l’application Playground : lien de test, actions générées et déploiement. |
 | `playground-repository-access.png` | Paramètres > Général : référentiel (noms masqués) et accès au référentiel avec la ligne d’invitation entourée ; aucune invitation envoyée | Paramètres de l’application - Accès au référentiel |
 | `action-repository.png` | Programme et référentiel Cloud Manager sélectionnés, **Référentiel validé** (en-tête de l’assistant recadré) | Configuration de l’infrastructure d’action - Programme et référentiel Cloud Manager sélectionnés |
-| `widget-source.png` | Source du widget avec **référentiel de widget Select manuellement** (Cloud Manager EDS marqué Bientôt ; en-tête de l’assistant recadré) | Configuration de l’infrastructure des widgets - Source des widgets |
+| `widget-source.png` | Source du widget avec **Sélectionnez manuellement le référentiel du widget** (Cloud Manager EDS marqué Bientôt ; en-tête de l’assistant recadré). | Configuration de l’infrastructure des widgets - Source des widgets |
 | `widget-repository.png` | Référentiel de widgets non GitHub validé, **site Edge Delivery Services** remarque | Configuration de l’infrastructure des widgets : référentiel de widgets validé et son site EDS lié |
 | `settings-repositories.png` | Paramètres > Référentiel avec les cartes de référentiel Cloud Manager et le site lié | Paramètres de l’application - Section Référentiel |
 
-Dernière capture de `create-options.png`, `playground-app-details.png`, `playground-home.png` et
+Dernière capture de `playground-app-details.png` : 2026-12-18, interface utilisateur locale (`main` à 9c1ccb1) dans l’environnement d’évaluation unifié
+Shell, valeurs d&#39;appareil Frescopa dans un assistant non enregistré qui a été ignoré. Également utilisé par
+`/help/guides/permissions.md`. Pas encore vérifié en production. Le contrôle **Vérifier le site web** a été supprimé
+à partir de l’interface utilisateur (b3c3251) et n’est plus documenté.
+
+Dernière capture de `create-options.png`, `playground-home.png` et
 `playground-repository-access.png` : 2026-11-26, interface utilisateur locale (`main` à cd2e7ba) dans l’environnement d’évaluation unifié
 Shell (`experience-stage.adobe.com`), application Frescopa Playground. Pas encore vérifié en production.
 Non capturé : la page de progression de la configuration du terrain de jeu (nécessite la création d’une application) et le propre référentiel
@@ -153,7 +158,7 @@ examiné.
 | `thread-entrypoint-open.png` | Tableau de bord de l’accueil en regard d’une conversation | Tableau de bord de l’accueil ouvert en regard d’une conversation GPT de conversation |
 | `file-entrypoint.png` | Point d’entrée de fichier non enregistré avec .csv | Point d’entrée de fichier : proposez une visionneuse personnalisée pour les fichiers CSV |
 | `entrypoint-icon.png` | URL d’icône facultative non enregistrée partagée par les points d’entrée sélectionnés de l’action | Icône Point d’entrée : définissez une icône d’action partagée facultative |
-| `display-settings.png` | Préférence de lancement du modèle, modes de ressources pris en charge et affichage initial aux valeurs par défaut de l’hôte | Mode d’affichage : préférences de lancement des ressources et des modèles par défaut |
+| `display-settings.png` | Modes d’affichage des ressources pris en charge (sur la ligne, plein écran) et **Affichage initial** à l’hôte par défaut ; légendes sur les deux. Dernière capture de 2026-12-18 à partir d’une boîte de dialogue **Créer une nouvelle action** non enregistrée (interface utilisateur locale `main` à 9c1ccb1, environnement d’évaluation unifié), annulée par la suite | Mode d’affichage : modes pris en charge et Affichage initial aux valeurs par défaut |
 | `composer-mentions.png` | Action de recherche de mentions en texte seul avec le bouton (bascule) de mention activé | Rechercher des mentions - mentions du compositeur activées |
 | `composer-mentions-query.png` | Détails de l’action Mentions de recherche avec une entrée de requête de chaîne facultative | Mentions de recherche - entrée de chaîne facultative nommée requête |
 | `composer-mentions-conflict.png` | Désactivation du bouton (bascule) de mention et avertissement de dénomination du fournisseur existant | Les mentions du compositeur ne sont pas disponibles, car le fournisseur est déjà Search Mentions |

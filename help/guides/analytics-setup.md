@@ -1,9 +1,9 @@
 ---
 title: Configurer Adobe Analytics et Customer Journey Analytics
 description: Transférez les événements des applications Adobe LLM à votre propre suite de rapports Adobe Analytics et à votre propre vue de données Customer Journey Analytics via un flux de données Adobe Experience Platform.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2976'
+source-wordcount: '3006'
 ht-degree: 3%
 ---
 
@@ -45,6 +45,7 @@ Vous avez besoin des éléments suivants :
 
 - **Un runtime et SDK pris en charge.** Votre référentiel de gestionnaire doit utiliser `@adobe/llm-apps-runtime` version 1.2.0 ou ultérieure. Pour les widgets EDS, utilisez LLM Apps SDK 0.1.13 ou une version ultérieure. Pour mettre à jour une ancienne application vers le dernier runtime et SDK avant d’activer Analytics, suivez [Mettre à niveau une application existante](/help/guides/upgrade-existing-app.md). Les applications qui répondent à ces exigences n’ont pas besoin d’être mises à niveau.
 - **Groupes de champs agentic.** Votre organisation doit être activée pour les groupes de champs Informations sur l’agence et Événement de conversation . Si ces groupes de champs n’apparaissent pas lorsque vous ajoutez des groupes de champs à un schéma, contactez votre équipe de compte Adobe. Voir [Implémenter Des Informations Sur Les Conversations](https://experienceleague.adobe.com/fr/docs/analytics-platform/using/conversation-insights/implement#schema-and-datasets). Les appels à l’action sont enregistrés dans le champ `agenticExperience.tools` des Informations agences, qui se trouve dans Beta dans [!DNL Experience Platform].
+- **Autorisation de modifier l&#39;application.** Pour une application disposant de vos propres référentiels, enregistrez les paramètres Analytics et déployez et modifiez l’application. Voir [Autorisations de création et de gestion des applications](/help/guides/permissions.md#own-repositories).
 - **[!DNL Experience Platform]autorisations** pour créer des espaces de noms d’identité, des schémas, des jeux de données et des flux de données dans votre sandbox.
 - **Pour [!DNL Adobe Analytics] :** autorisation de gérer les suites de rapports et les règles de traitement. Les administrateurs de produit disposent des deux par défaut.
 - **Pour [!DNL Customer Journey Analytics] :** accès administrateur de produit pour créer des connexions et des vues de données.
@@ -230,14 +231,14 @@ Copiez ensuite l’**[!UICONTROL identifiant du flux de données]** à partir de
 >Après l’enregistrement, le flux de données est en lecture seule dans les paramètres de l’application. Contactez l’équipe en charge des applications LLM pour la modifier ou désactiver Analytics. Vérifiez l’identifiant du flux de données avant d’enregistrer. Vous pouvez toujours modifier la suite de rapports et le jeu de données dans le flux de données lui-même.
 
 1. Ouvrez votre application et sélectionnez **[!UICONTROL Paramètres]** dans le volet de navigation de gauche.
-2. Sélectionnez l’onglet **[!UICONTROL Analytics]**.
+2. Select de l’onglet **[!UICONTROL Analytics]**.
 3. Activer **[!UICONTROL Activer Analytics]**.
 4. Dans **[!UICONTROL ID de flux de données]**, collez l’ID à partir de [Étape 5](#datastream).
 5. Sous **[!UICONTROL Conditions requises]**, sélectionnez **[!UICONTROL Afficher les détails]** et confirmer que votre application répond à chaque condition.
 
    ![Paramètres d’application, onglet Analytics - Activation d’Analytics, champ d’identifiant de flux de données vide et liste des exigences développée](/help/assets/guide-analytics/analytics-settings.png)
 
-6. Sélectionnez **[!UICONTROL Enregistrer les modifications]**.
+6. Select **[!UICONTROL Enregistrer les modifications]**.
 7. [Déployez votre application](/help/guides/deploy-your-app.md) dans l’environnement intermédiaire. Le paramètre prend effet lors du déploiement suivant dans chaque environnement.
 
 >[!NOTE]
@@ -291,7 +292,7 @@ Ajoutez ces champs de schéma en tant que composants :
 | Appels d’action ayant échoué | `agenticExperience.tools.failed` | Dimension |
 | Raison de l’échec | `agenticExperience.tools.errorReason` | Dimension |
 | Plateforme | `agenticExperience.agents.name` | Dimension |
-| Intention de l’utilisateur | `conversation.prompt.raw.text` | Dimension |
+| Intention de l’utilisateur ou de l’utilisatrice | `conversation.prompt.raw.text` | Dimension |
 | Conversation | `conversation.conversationID` | Dimension |
 | Libellé du widget | `web.webInteraction.name` | Dimension |
 

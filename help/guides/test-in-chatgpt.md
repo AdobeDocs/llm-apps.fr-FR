@@ -1,9 +1,9 @@
 ---
 title: Tester votre application LLM en tant que plug-in ChatGPT
 description: Créez un plug-in ChatGPT à partir de l’URL de votre serveur MCP Applications LLM Adobe et testez-le dans une conversation.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '641'
+source-wordcount: '642'
 ht-degree: 0%
 ---
 
@@ -36,7 +36,7 @@ Dans [!DNL LLM Apps] :
 ## Création du plug-in
 
 1. Ouvrez [chatgpt.com/plugins](https://chatgpt.com/plugins).
-2. Sélectionnez **+**, puis **[!UICONTROL Ajouter un serveur MCP personnalisé]**.
+2. Select **[!UICONTROL Ajouter]**, puis **[!UICONTROL Ajouter un serveur MCP personnalisé]**.
 3. Configurez la connexion :
    - **[!UICONTROL Name]** : nom du plug-in.
    - **[!UICONTROL Description]** — facultatif.
@@ -47,8 +47,8 @@ Dans [!DNL LLM Apps] :
    >
    >Si vous avez activé l’authentification de l’utilisateur final, sélectionnez **[!UICONTROL OAuth]** lorsque chaque action est définie sur **[!UICONTROL Obligatoire]** ou **[!UICONTROL Mixte]** pour une combinaison d’actions publiques et protégées, où ces choix sont proposés. Voir [Authentifier les utilisateurs finaux avec votre propre fournisseur d&#39;identité](/help/guides/authentication.md).
 
-4. Sélectionnez **[!UICONTROL Je comprends et souhaite continuer]**.
-5. Sélectionnez **[!UICONTROL Créer comme plug-in]**.
+4. Select **[!UICONTROL Je comprends et souhaite continuer]**.
+5. Select **[!UICONTROL Créer en tant que plug-in]**.
 6. Passez en revue les outils et les métadonnées découverts, puis installez ou connectez le plug-in obtenu. Effectuez la connexion si votre application l’exige.
 
 OpenAI possède l’interface utilisateur de configuration et sa disposition peut varier en fonction du compte. Suivez les [instructions de connexion](https://developers.openai.com/plugins/deploy/connect-chatgpt) actuelles si les libellés affichés diffèrent.

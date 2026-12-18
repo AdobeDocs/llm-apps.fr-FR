@@ -1,9 +1,9 @@
 ---
 title: Création d’actions
 description: Générez des actions de l’application LLM Adobe à partir d’un site web public, suivez la progression de la génération, passez en revue le travail généré ou choisissez une création d’action manuelle.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1074'
+source-wordcount: '1104'
 ht-degree: 0%
 ---
 
@@ -26,6 +26,8 @@ La façon dont vous obtenez des actions dépend de la façon dont vous [avez cr�
 
 Ce choix s’applique aux applications disposant de vos propres référentiels. Ouvrez la page de l’application.
 
+Pour créer ou réviser des actions, vous devez disposer de l’autorisation de modifier l’application. Si la page d&#39;application affiche **[!UICONTROL Lecture seule]**, ces contrôles ne sont pas disponibles ; voir [Autorisations de création et de gestion d&#39;applications](/help/guides/permissions.md#own-repositories).
+
 Dans la section **[!UICONTROL Actions]**, **[!UICONTROL Comment souhaitez-vous que les actions soient créées ?]** offre deux choix :
 
 | Choix | Utilisez-le lorsque |
@@ -37,9 +39,9 @@ Lors de la création de l’application, aucune de ces options n’est sélectio
 
 ## Générer des actions à partir d’un site web {#generate-from-website}
 
-1. Sélectionnez **[!UICONTROL Créer automatiquement des actions]**.
+1. Select **[!UICONTROL Création automatique d&#39;actions]**.
 2. Dans **[!UICONTROL Votre site Web]**, entrez un site Web HTTPS public qui représente les produits, services ou tâches client de votre marque. Cet exemple utilise `https://frescopa.coffee/`.
-3. Sélectionnez **[!UICONTROL Créer mes actions]**.
+3. Select **[!UICONTROL Créer mes actions]**.
 
 ![Actions : génération automatique sélectionnée avec le site web public saisi avant le démarrage](/help/assets/guide-creating-actions/build-choice.png)
 
@@ -49,7 +51,7 @@ La sélection de **[!UICONTROL Créer mes actions]** lance la génération ; la 
 
 ### Suivre la progression de la génération
 
-La page d&#39;application indique que **[!UICONTROL Actions sont en cours de génération]**. Sélectionnez **[!UICONTROL Accéder aux actions]** ou ouvrez **[!UICONTROL Actions]** dans la navigation pour suivre la progression.
+La page d&#39;application indique que **[!UICONTROL Actions sont en cours de génération]**. Select **[!UICONTROL Accédez aux actions]** ou ouvrez les **[!UICONTROL actions]** à partir de la navigation pour suivre la progression.
 
 L’interface utilisateur estime jusqu’à 30 minutes pour la génération. Quittez la page et revenez plus tard si nécessaire.
 

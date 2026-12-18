@@ -1,9 +1,9 @@
 ---
 title: Authentifier les utilisateurs finaux avec votre propre fournisseur d’identité
 description: Activez l’authentification des utilisateurs finaux pour votre application Adobe LLM afin qu’une plateforme LLM prise en charge connecte l’utilisateur à votre fournisseur d’identité avant d’appeler des actions protégées.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2151'
+source-wordcount: '2161'
 ht-degree: 0%
 ---
 
@@ -54,6 +54,7 @@ Configurez l’authentification **par environnement**. **[!UICONTROL L’étape]
 - Un fournisseur d’identité OAuth 2.1 ou OpenID Connect qui émet **des jetons d’accès JWT** signés avec un algorithme asymétrique. Les jetons opaques et les jetons signés HMAC ne sont pas pris en charge. Consultez [Exigences en matière de jeton](/help/reference/authentication-reference.md#token-requirements).
 - Un accès administrateur à ce fournisseur d’identité pour enregistrer une API et un client.
 - Votre application a été déployée au moins une fois dans l’environnement que vous êtes en train de configurer. L’URL du serveur MCP déployé est la valeur sur laquelle vos jetons doivent être inclus.
+- Pour une application disposant de vos propres référentiels, [autorisation de modifier l&#39;application](/help/guides/permissions.md#own-repositories). Si l’application affiche **[!UICONTROL Lecture seule]**, voir [Applications en lecture seule](/help/guides/permissions.md#read-only).
 
 ## Copier l’identifiant de la ressource
 
@@ -135,7 +136,7 @@ Select **[!UICONTROL Enregistrez]** lorsque vous avez terminé. Les modification
 
 >[!NOTE]
 >
->L’exécution actuelle prend en charge ce comportement d’authentification mixte, vérifié par rapport à la version 1.1.5. Les applications déployées plus anciennes peuvent nécessiter une mise à jour et un redéploiement de l’exécution. Certaines versions de l’interface utilisateur affichent toujours un avertissement hérité selon lequel Claude requiert une authentification pour l’ensemble du connecteur. Vérifiez le runtime déployé et utilisez l&#39;option actuelle de Claude **[!UICONTROL Connexion en cas de besoin]** au lieu de compter sur l&#39;avertissement.
+>L’exécution actuelle prend en charge ce comportement d’authentification mixte, vérifié par rapport à la version 1.1.5. Les applications déployées plus anciennes peuvent nécessiter une mise à jour et un redéploiement de l’exécution. Vérifiez l&#39;exécution déployée et utilisez l&#39;option de connexion **[!UICONTROL actuelle de Claude lorsque nécessaire]**.
 
 ## Déployer la modification
 
@@ -210,7 +211,7 @@ Votre plug-in ou connecteur existant utilise la configuration mise à jour aprè
 
 ### [!DNL ChatGPT]
 
-Dans la boîte de dialogue **[!UICONTROL Nouveau plug-in]**, définissez **[!UICONTROL Authentification]** pour correspondre à la manière dont vous avez configuré les actions de l’application :
+Sur [chatgpt.com/plugins](https://chatgpt.com/plugins), sélectionnez **[!UICONTROL Ajouter]**, puis **[!UICONTROL Ajouter un serveur MCP personnalisé]**. Sélectionnez la méthode d’authentification correspondant à la manière dont vous avez configuré les actions de l’application :
 
 | Actions de votre application | Sélectionner |
 |--------------------|--------|

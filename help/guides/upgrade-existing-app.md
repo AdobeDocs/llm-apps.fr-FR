@@ -1,9 +1,9 @@
 ---
 title: Mettre à niveau une application existante
 description: Mettez à jour un ancien runtime de l’application Adobe LLM et EDS SDK avant d’activer Adobe Analytics ou Customer Journey Analytics.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '806'
+source-wordcount: '831'
 ht-degree: 0%
 ---
 
@@ -20,6 +20,8 @@ Utilisez ce guide uniquement si votre application utilise `@adobe/llm-apps-runti
 ## Avant de commencer {#before-you-begin}
 
 Vous devez accéder au référentiel du gestionnaire et, pour les applications comportant des widgets EDS, au référentiel EDS lié à votre application. Pour une application Playground, [invitez-vous comme collaborateur](/help/guides/create-app.md#playground-repository-access) avant d&#39;effectuer des mises à jour. Voir [Travailler dans les référentiels du terrain de jeu](/help/guides/create-app.md#playground-repository-access).
+
+Pour redéployer une application avec vos propres référentiels, vous avez besoin de l’autorisation [pour modifier l’application](/help/guides/permissions.md#own-repositories). Si l’application affiche **[!UICONTROL Lecture seule]**, voir [Applications en lecture seule](/help/guides/permissions.md#read-only).
 
 Il n’est pas nécessaire de créer une autre application. Mettez à jour uniquement les composants qui se trouvent sous les versions prises en charge. Vous pouvez réutiliser une configuration Adobe existante qui répond aux [exigences de configuration d’Analytics](/help/guides/analytics-setup.md#setup-checklist).
 

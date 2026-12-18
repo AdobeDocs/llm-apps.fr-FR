@@ -1,9 +1,9 @@
 ---
 title: Création d’une action à partir de zéro
 description: Définissez une action dans les applications Adobe LLM, puis créez son gestionnaire et son widget EDS à l’aide d’un assistant de codage IA ou manuellement, testez-le et déployez-le.
-source-git-commit: a01299ed1498ad865a87dffed1d956e049a76586
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2431'
+source-wordcount: '2453'
 ht-degree: 0%
 ---
 
@@ -29,6 +29,7 @@ Vous avez besoin des éléments suivants :
 
 - Une application LLM.
 - Accès au gestionnaire de l’application et aux référentiels EDS. Pour une application Playground, [invitez-vous comme collaborateur](/help/guides/create-app.md#playground-repository-access).
+- Pour une application disposant de vos propres référentiels, [autorisation de modifier l&#39;application](/help/guides/permissions.md#own-repositories). Si l’application affiche **[!UICONTROL Lecture seule]**, voir [Applications en lecture seule](/help/guides/permissions.md#read-only).
 
 ## Comment une action s’intègre
 
@@ -275,7 +276,7 @@ Si la page du widget n’existe pas encore, laissez les URL du modèle vides pou
 
 ## Enregistrer l’action
 
-Sélectionnez **[!UICONTROL Créer une action]**. L’action s’affiche sur la page Actions avec un badge **Non déployé**.
+Select **[!UICONTROL Créer une action]**. L’action s’affiche sur la page Actions avec un badge **Non déployé**.
 
 L’enregistrement crée les métadonnées, mais l’action a toujours besoin d’un gestionnaire.
 
@@ -566,7 +567,7 @@ Widget URL:
 https://main--<repo>--<owner>.aem.page/eds-widgets/search-products-demo
 ```
 
-Utilisez l’origine où votre site EDS diffuse la page. Le nom du site EDS peut différer des noms du référentiel GitHub et du propriétaire. Ajoutez cette origine aux domaines de connexion et de ressources **[!UICONTROL Configuration CSP]**, ainsi qu’à toute autre origine à partir de laquelle le widget se charge. Sélectionnez **[!UICONTROL Enregistrer les modifications]**.
+Utilisez l’origine où votre site EDS diffuse la page. Le nom du site EDS peut différer des noms du référentiel GitHub et du propriétaire. Ajoutez cette origine aux domaines de connexion et de ressources **[!UICONTROL Configuration CSP]**, ainsi qu’à toute autre origine à partir de laquelle le widget se charge. Select **[!UICONTROL Enregistrer les modifications]**.
 
 Les paramètres du widget enregistrés prennent effet lors du prochain déploiement.
 

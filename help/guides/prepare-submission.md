@@ -1,9 +1,9 @@
 ---
 title: Préparez votre application pour l'envoi ChatGPT
 description: Utilisez les applications Adobe LLM pour préparer le package d’envoi, le rapport de préparation et les enregistrements de test pour votre application, puis envoyez l’application sur le portail OpenAI.
-source-git-commit: faa25ef012ea10a592fcc79460aa5ca7ad537cf8
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1453'
+source-wordcount: '1488'
 ht-degree: 0%
 ---
 
@@ -23,6 +23,7 @@ Pour répertorier votre application dans le répertoire du plug-in [!DNL ChatGPT
 
 ## Avant de commencer
 
+- Assurez-vous que vous pouvez apporter des modifications à l’application. L’enregistrement des détails d’envoi et la préparation d’un package modifient l’application, de sorte qu’une application en lecture seule ne peut pas être préparée. Voir [Autorisations de création et de gestion des applications](/help/guides/permissions.md#own-repositories).
 - [Déployez votre application](/help/guides/deploy-your-app.md) sur **Production**. [!DNL LLM Apps] envoie ses requêtes de test à la version de production de votre application.
 - Assurez-vous que les actions que vous souhaitez publier sont révisées et activées.
 - Préparez le nom de votre éditeur ainsi que les URL de votre page d’assistance, de votre politique de confidentialité et des conditions d’utilisation.
@@ -35,7 +36,7 @@ Après le premier déploiement de votre application en production, la page de l�
 
 ![Préparer l&#39;envoi - Statut et configuration de la préparation en production](/help/assets/guide-submission/submission-card.png)
 
-Sélectionnez **[!UICONTROL Configurer]**. Plus tard, le bouton de la carte change pour afficher l’étape suivante, par exemple **[!UICONTROL Afficher la progression]** ou **[!UICONTROL Afficher les résultats]**.
+Select **[!UICONTROL Configurer]**. Plus tard, le bouton de la carte change pour afficher l’étape suivante, par exemple **[!UICONTROL Afficher la progression]** ou **[!UICONTROL Afficher les résultats]**.
 
 La boîte de dialogue **[!UICONTROL Préparer l’envoi]** s’ouvre. Il comporte trois sections : **[!UICONTROL Configurer et préparer]**, **[!UICONTROL Résultats]** et **[!UICONTROL Historique d’exécution]**.
 
@@ -55,7 +56,7 @@ Dans **[!UICONTROL Configurer et préparer]** :
 
    [!DNL LLM Apps] ne demande jamais de secret client.
 4. Vous pouvez éventuellement ouvrir **[!UICONTROL Détails d’envoi supplémentaires]** et saisir le texte de la liste, le nom et la version du package, les détails d’achat, l’URL de démonstration hébergée, les pays pris en charge et les notes de mise à jour. Si vous laissez un champ vide, [!DNL LLM Apps] crée un brouillon de texte là où il le peut. Tout ce qui ne peut pas être brouillon apparaît ultérieurement sous **[!UICONTROL Avant l&#39;envoi]**.
-5. Sélectionnez **[!UICONTROL Enregistrer les modifications]**.
+5. Select **[!UICONTROL Enregistrer les modifications]**.
 
 ![Configurer et préparer - Éditeur et détails juridiques, icônes approuvées et Enregistrer les modifications](/help/assets/guide-submission/submission-setup.png)
 
@@ -70,8 +71,8 @@ La préparation utilise uniquement les détails et les icônes que vous avez enr
 Sous **[!UICONTROL Préparer votre package]**, vérifiez **[!UICONTROL Préparation]**. **[!UICONTROL Prêt pour la préparation]** signifie que vos détails enregistrés répondent aux exigences. Dans le cas contraire, la section répertorie les éléments manquants, tels qu’un détail obligatoire ou un déploiement en production réussi.
 
 1. Lire **[!UICONTROL Que se passe-t-il lorsque vous préparez]** ? [!DNL LLM Apps] crée le package et envoie les requêtes de test à votre application déployée. Cela peut prendre plusieurs minutes et les requêtes de test peuvent apparaître dans les analyses de votre application.
-2. Sélectionnez **[!UICONTROL Je comprends que cela appellera mon application déployée pour préparer les preuves de révision.]** case à cocher.
-3. Sélectionnez **[!UICONTROL Préparer le package]**.
+2. Select le **[!UICONTROL Je crois comprendre que cela appellera mon application déployée pour préparer les preuves de révision.]** case à cocher.
+3. Select **[!UICONTROL Préparer le package]**.
 
 ![Préparez votre package - Prêt pour la préparation, la case à cocher de confirmation et Préparez le package](/help/assets/guide-submission/submission-prepare.png)
 
@@ -99,7 +100,7 @@ Les enregistrements proviennent de l’environnement de test [!DNL LLM Apps]. Ce
 
 ![Avant l&#39;envoi : détails restants, détails de mise à jour et vérifications du package](/help/assets/guide-submission/submission-before-submit.png)
 
-Si vous modifiez votre application ou vos détails après la préparation, **[!UICONTROL Les résultats]** affichent **[!UICONTROL L’application ou les entrées modifiées depuis cette exécution]**. Sélectionnez **[!UICONTROL Préparer à nouveau]** pour créer un nouveau package à partir de l’application actuelle et des détails. **[!UICONTROL L&#39;historique d&#39;exécution]** répertorie les préparations précédentes. L’ouverture d’une page ne modifie pas les détails enregistrés.
+Si vous modifiez votre application ou vos détails après la préparation, **[!UICONTROL Les résultats]** affichent **[!UICONTROL L’application ou les entrées modifiées depuis cette exécution]**. Select **[!UICONTROL Préparez à nouveau]** pour créer un nouveau package à partir de l&#39;application actuelle et des détails. **[!UICONTROL L&#39;historique d&#39;exécution]** répertorie les préparations précédentes. L’ouverture d’une page ne modifie pas les détails enregistrés.
 
 ## Envoyer dans le portail OpenAI
 
